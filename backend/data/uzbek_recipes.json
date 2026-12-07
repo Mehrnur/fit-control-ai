@@ -1,0 +1,2327 @@
+{
+ "_note": "Generator for data/uzbek_recipes.json — DRAFT recipe proportions (culinary quantities, not nutrient data).\nNutrients are always calculated from official ingredient records. Every recipe is quality C,\nis_estimated=true, until its final weight is measured by weighing a real batch.",
+ "recipes": [
+  {
+   "dish_key": "osh",
+   "code": "osh_toshkent",
+   "name_uz": "Osh",
+   "name_ru": "Плов",
+   "name_en": "Plov (osh)",
+   "variant_uz": "Toshkentcha",
+   "variant_ru": "Ташкентский",
+   "variant_en": "Tashkent style",
+   "region": "Toshkent",
+   "cooking_method_uz": "Go‘sht va piyoz yog‘da qovuriladi, sabzi qo‘shib zirvak tayyorlanadi, guruch solinib dimlanadi.",
+   "cooking_method_ru": "Мясо и лук обжариваются в масле, добавляется морковь (зирвак), затем рис, блюдо доводится под крышкой.",
+   "cooking_method_en": "Meat and onion fried in oil, carrots added (zirvak), rice layered on top and steamed under a lid.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 1000,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb",
+     "g": 800,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 1000,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 300,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "chickpea",
+     "g": 150,
+     "name_uz": "No‘xat (quruq)",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 100,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 25,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 1500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.9,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "osh",
+   "code": "osh_samarqand",
+   "name_uz": "Osh",
+   "name_ru": "Плов",
+   "name_en": "Plov (osh)",
+   "variant_uz": "Samarqandcha",
+   "variant_ru": "Самаркандский",
+   "variant_en": "Samarkand style",
+   "region": "Samarqand",
+   "cooking_method_uz": "Go‘sht va piyoz yog‘da qovuriladi, sabzi qo‘shib zirvak tayyorlanadi, guruch solinib dimlanadi.",
+   "cooking_method_ru": "Мясо и лук обжариваются в масле, добавляется морковь (зирвак), затем рис, блюдо доводится под крышкой.",
+   "cooking_method_en": "Meat and onion fried in oil, carrots added (zirvak), rice layered on top and steamed under a lid.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 1000,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb",
+     "g": 1000,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 1000,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 250,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 100,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 25,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 1500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.9,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "osh",
+   "code": "osh_low_fat",
+   "name_uz": "Osh",
+   "name_ru": "Плов",
+   "name_en": "Plov (osh)",
+   "variant_uz": "Yog‘i kam",
+   "variant_ru": "Низкожирный",
+   "variant_en": "Low-fat",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va piyoz yog‘da qovuriladi, sabzi qo‘shib zirvak tayyorlanadi, guruch solinib dimlanadi.",
+   "cooking_method_ru": "Мясо и лук обжариваются в масле, добавляется морковь (зирвак), затем рис, блюдо доводится под крышкой.",
+   "cooking_method_en": "Meat and onion fried in oil, carrots added (zirvak), rice layered on top and steamed under a lid.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 1000,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 700,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 1000,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 120,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "chickpea",
+     "g": 150,
+     "name_uz": "No‘xat (quruq)",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 100,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 25,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 1500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.9,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "osh",
+   "code": "osh_high_fat",
+   "name_uz": "Osh",
+   "name_ru": "Плов",
+   "name_en": "Plov (osh)",
+   "variant_uz": "Yog‘i ko‘p",
+   "variant_ru": "Жирный",
+   "variant_en": "High-fat",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va piyoz yog‘da qovuriladi, sabzi qo‘shib zirvak tayyorlanadi, guruch solinib dimlanadi.",
+   "cooking_method_ru": "Мясо и лук обжариваются в масле, добавляется морковь (зирвак), затем рис, блюдо доводится под крышкой.",
+   "cooking_method_en": "Meat and onion fried in oil, carrots added (zirvak), rice layered on top and steamed under a lid.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 1000,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb",
+     "g": 800,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 1000,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 400,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "chickpea",
+     "g": 150,
+     "name_uz": "No‘xat (quruq)",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb_tallow",
+     "g": 150,
+     "name_uz": "Dumba yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 100,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 25,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 1500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.9,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "osh",
+   "code": "osh_beef",
+   "name_uz": "Osh",
+   "name_ru": "Плов",
+   "name_en": "Plov (osh)",
+   "variant_uz": "Mol go‘shtli",
+   "variant_ru": "С говядиной",
+   "variant_en": "With beef",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va piyoz yog‘da qovuriladi, sabzi qo‘shib zirvak tayyorlanadi, guruch solinib dimlanadi.",
+   "cooking_method_ru": "Мясо и лук обжариваются в масле, добавляется морковь (зирвак), затем рис, блюдо доводится под крышкой.",
+   "cooking_method_en": "Meat and onion fried in oil, carrots added (zirvak), rice layered on top and steamed under a lid.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 1000,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 800,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 1000,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 300,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "chickpea",
+     "g": 150,
+     "name_uz": "No‘xat (quruq)",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 100,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 25,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 1500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.9,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "osh",
+   "code": "osh_lamb",
+   "name_uz": "Osh",
+   "name_ru": "Плов",
+   "name_en": "Plov (osh)",
+   "variant_uz": "Qo‘y go‘shtli",
+   "variant_ru": "С бараниной",
+   "variant_en": "With lamb",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va piyoz yog‘da qovuriladi, sabzi qo‘shib zirvak tayyorlanadi, guruch solinib dimlanadi.",
+   "cooking_method_ru": "Мясо и лук обжариваются в масле, добавляется морковь (зирвак), затем рис, блюдо доводится под крышкой.",
+   "cooking_method_en": "Meat and onion fried in oil, carrots added (zirvak), rice layered on top and steamed under a lid.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 1000,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb",
+     "g": 800,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 1000,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 300,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "chickpea",
+     "g": 150,
+     "name_uz": "No‘xat (quruq)",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 100,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 25,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 1500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.9,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "manti",
+   "code": "manti_lamb",
+   "name_uz": "Manti",
+   "name_ru": "Манты",
+   "name_en": "Manti",
+   "variant_uz": "Qo‘y go‘shtli",
+   "variant_ru": "С бараниной",
+   "variant_en": "With lamb",
+   "region": null,
+   "cooking_method_uz": "Yupqa xamirga qiyma-piyoz solinib, mantiqasqonda bug‘da pishiriladi.",
+   "cooking_method_ru": "Тонкое тесто с фаршем и луком, готовятся на пару в мантоварке.",
+   "cooking_method_en": "Thin dough parcels with minced meat and onion, steamed.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 220,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 6,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg",
+     "g": 50,
+     "name_uz": "Tuxum",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb",
+     "g": 700,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 700,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb_tallow",
+     "g": 100,
+     "name_uz": "Dumba yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 15,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 3,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 250,
+   "piece_weight_g": 50
+  },
+  {
+   "dish_key": "manti",
+   "code": "manti_pumpkin",
+   "name_uz": "Manti",
+   "name_ru": "Манты",
+   "name_en": "Manti",
+   "variant_uz": "Qovoqli",
+   "variant_ru": "С тыквой",
+   "variant_en": "With pumpkin",
+   "region": null,
+   "cooking_method_uz": "Qovoq va piyoz to‘ldirilgan manti, bug‘da pishiriladi.",
+   "cooking_method_ru": "Манты с тыквой и луком, на пару.",
+   "cooking_method_en": "Pumpkin and onion manti, steamed.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 220,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 6,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "pumpkin",
+     "g": 900,
+     "name_uz": "Qovoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb_tallow",
+     "g": 80,
+     "name_uz": "Dumba yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 12,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 250,
+   "piece_weight_g": 50
+  },
+  {
+   "dish_key": "somsa",
+   "code": "somsa_tandir",
+   "name_uz": "Somsa",
+   "name_ru": "Самса",
+   "name_en": "Samsa",
+   "variant_uz": "Tandir somsa (go‘shtli)",
+   "variant_ru": "Тандырная (с мясом)",
+   "variant_en": "Tandoor, meat",
+   "region": null,
+   "cooking_method_uz": "Qatlamali xamirga go‘sht-piyoz solinib, tandirda yopiladi.",
+   "cooking_method_ru": "Слоёное тесто с мясом и луком, выпекается в тандыре.",
+   "cooking_method_en": "Layered dough with meat and onion, baked in a tandoor.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 250,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 8,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "butter",
+     "g": 100,
+     "name_uz": "Sariyog‘",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "lamb",
+     "g": 500,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 400,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb_tallow",
+     "g": 100,
+     "name_uz": "Dumba yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 10,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 3,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg_yolk",
+     "g": 20,
+     "name_uz": "Tuxum sarig‘i",
+     "state": "raw",
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.8,
+   "serving_weight_g": 120,
+   "piece_weight_g": 120
+  },
+  {
+   "dish_key": "lagmon",
+   "code": "lagmon_classic",
+   "name_uz": "Lag‘mon",
+   "name_ru": "Лагман",
+   "name_en": "Lagman",
+   "variant_uz": "Klassik (cho‘zma)",
+   "variant_ru": "Классический",
+   "variant_en": "Classic pulled noodles",
+   "region": null,
+   "cooking_method_uz": "Cho‘zma ugra qaynatiladi; go‘sht va sabzavotlardan vaja tayyorlanib ustiga quyiladi.",
+   "cooking_method_ru": "Тянутая лапша отваривается, сверху соус-ваджа из мяса и овощей.",
+   "cooking_method_en": "Hand-pulled noodles boiled and topped with meat-vegetable sauce (vaja).",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 220,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 8,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 500,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 100,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "bell_pepper_red",
+     "g": 200,
+     "name_uz": "Bolg‘ar qalampiri",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato",
+     "g": 300,
+     "name_uz": "Pomidor",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 150,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "radish",
+     "g": 150,
+     "name_uz": "Turp",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 30,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato_paste",
+     "g": 30,
+     "name_uz": "Tomat pastasi",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 1000,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 12,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 450,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "shorva",
+   "code": "shorva_lamb",
+   "name_uz": "Sho‘rva",
+   "name_ru": "Шурпа",
+   "name_en": "Shurpa",
+   "variant_uz": "Qo‘y go‘shtli (qaynatma)",
+   "variant_ru": "Из баранины (отварная)",
+   "variant_en": "Boiled lamb",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va sabzavotlar suvda sekin qaynatiladi.",
+   "cooking_method_ru": "Мясо и овощи медленно варятся в воде.",
+   "cooking_method_en": "Meat and vegetables simmered slowly in water.",
+   "ingredients": [
+    {
+     "key": "lamb",
+     "g": 600,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "potato",
+     "g": 600,
+     "name_uz": "Kartoshka",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 300,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato",
+     "g": 200,
+     "name_uz": "Pomidor",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "bell_pepper_red",
+     "g": 150,
+     "name_uz": "Bolg‘ar qalampiri",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "chickpea",
+     "g": 100,
+     "name_uz": "No‘xat (quruq)",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 3000,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 20,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.8,
+   "serving_weight_g": 450,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "shorva",
+   "code": "shorva_qovurma",
+   "name_uz": "Sho‘rva",
+   "name_ru": "Шурпа",
+   "name_en": "Shurpa",
+   "variant_uz": "Qovurma sho‘rva",
+   "variant_ru": "Жареная шурпа",
+   "variant_en": "Fried-base shurpa",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va piyoz avval yog‘da qovuriladi, so‘ng suv va sabzavotlar qo‘shib qaynatiladi.",
+   "cooking_method_ru": "Мясо и лук сначала обжариваются, затем варятся с водой и овощами.",
+   "cooking_method_en": "Meat and onion fried first, then simmered with water and vegetables.",
+   "ingredients": [
+    {
+     "key": "lamb",
+     "g": 600,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 80,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "potato",
+     "g": 600,
+     "name_uz": "Kartoshka",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 300,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 250,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato",
+     "g": 250,
+     "name_uz": "Pomidor",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 2800,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 20,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.8,
+   "serving_weight_g": 450,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "mastava",
+   "code": "mastava_classic",
+   "name_uz": "Mastava",
+   "name_ru": "Мастава",
+   "name_en": "Mastava",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классическая",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va sabzavotlar qovurilib, guruch va suv qo‘shib qaynatiladi; qatiq bilan tortiladi.",
+   "cooking_method_ru": "Мясо и овощи обжариваются, затем варятся с рисом; подаётся с катыком.",
+   "cooking_method_en": "Meat and vegetables fried, then simmered with rice; served with yogurt.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 200,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 400,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 80,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 150,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 200,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "potato",
+     "g": 300,
+     "name_uz": "Kartoshka",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato",
+     "g": 200,
+     "name_uz": "Pomidor",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 2500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 18,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "yogurt",
+     "g": 150,
+     "name_uz": "Qatiq",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 450,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "norin",
+   "code": "norin_horse",
+   "name_uz": "Norin",
+   "name_ru": "Нарын",
+   "name_en": "Naryn",
+   "variant_uz": "Ot go‘shtli",
+   "variant_ru": "С кониной",
+   "variant_en": "With horse meat",
+   "region": null,
+   "cooking_method_uz": "Qaynatilgan go‘sht va qaynatilgan xamir mayda to‘g‘ralib, piyoz va murch bilan aralashtiriladi.",
+   "cooking_method_ru": "Отварное мясо и отварное тесто мелко нарезаются, смешиваются с луком и перцем.",
+   "cooking_method_en": "Boiled meat and boiled dough finely cut, mixed with onion and pepper.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 180,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 6,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg",
+     "g": 50,
+     "name_uz": "Tuxum",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "horse",
+     "g": 700,
+     "name_uz": "Ot go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 150,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 10,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.75,
+   "serving_weight_g": 250,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "norin",
+   "code": "norin_beef",
+   "name_uz": "Norin",
+   "name_ru": "Нарын",
+   "name_en": "Naryn",
+   "variant_uz": "Mol go‘shtli",
+   "variant_ru": "С говядиной",
+   "variant_en": "With beef",
+   "region": null,
+   "cooking_method_uz": "Qaynatilgan go‘sht va xamir mayda to‘g‘ralib aralashtiriladi.",
+   "cooking_method_ru": "Отварное мясо и тесто мелко нарезаются.",
+   "cooking_method_en": "Boiled meat and dough finely cut and mixed.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 180,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 6,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg",
+     "g": 50,
+     "name_uz": "Tuxum",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 700,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 150,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 10,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.75,
+   "serving_weight_g": 250,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "shashlik",
+   "code": "shashlik_lamb",
+   "name_uz": "Shashlik",
+   "name_ru": "Шашлык",
+   "name_en": "Shashlik",
+   "variant_uz": "Qo‘y go‘shtli",
+   "variant_ru": "Из баранины",
+   "variant_en": "Lamb",
+   "region": null,
+   "cooking_method_uz": "Go‘sht piyoz, tuz va ziravorlarda marinadlanib, ko‘mirda pishiriladi.",
+   "cooking_method_ru": "Мясо маринуется с луком и специями, жарится на углях.",
+   "cooking_method_en": "Meat marinated with onion and spices, grilled over charcoal.",
+   "ingredients": [
+    {
+     "key": "lamb",
+     "g": 1000,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb_tallow",
+     "g": 150,
+     "name_uz": "Dumba yog‘i",
+     "state": null,
+     "retention": 0.6
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz (marinad)",
+     "state": "raw",
+     "retention": 0.3
+    },
+    {
+     "key": "vinegar",
+     "g": 30,
+     "name_uz": "Sirka",
+     "state": null,
+     "retention": 0.3
+    },
+    {
+     "key": "salt",
+     "g": 20,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 0.7
+    },
+    {
+     "key": "black_pepper",
+     "g": 5,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.65,
+   "serving_weight_g": 200,
+   "piece_weight_g": 50
+  },
+  {
+   "dish_key": "shashlik",
+   "code": "shashlik_beef",
+   "name_uz": "Shashlik",
+   "name_ru": "Шашлык",
+   "name_en": "Shashlik",
+   "variant_uz": "Mol go‘shtli",
+   "variant_ru": "Из говядины",
+   "variant_en": "Beef",
+   "region": null,
+   "cooking_method_uz": "Go‘sht piyoz, tuz va ziravorlarda marinadlanib, ko‘mirda pishiriladi.",
+   "cooking_method_ru": "Мясо маринуется с луком и специями, жарится на углях.",
+   "cooking_method_en": "Meat marinated with onion and spices, grilled over charcoal.",
+   "ingredients": [
+    {
+     "key": "beef",
+     "g": 1000,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz (marinad)",
+     "state": "raw",
+     "retention": 0.3
+    },
+    {
+     "key": "vinegar",
+     "g": 30,
+     "name_uz": "Sirka",
+     "state": null,
+     "retention": 0.3
+    },
+    {
+     "key": "salt",
+     "g": 20,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 0.7
+    },
+    {
+     "key": "black_pepper",
+     "g": 5,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.65,
+   "serving_weight_g": 200,
+   "piece_weight_g": 50
+  },
+  {
+   "dish_key": "chuchvara",
+   "code": "chuchvara_boiled",
+   "name_uz": "Chuchvara",
+   "name_ru": "Чучвара",
+   "name_en": "Chuchvara",
+   "variant_uz": "Qaynatilgan",
+   "variant_ru": "Отварная",
+   "variant_en": "Boiled",
+   "region": null,
+   "cooking_method_uz": "Mayda go‘shtli chuchvara suvda qaynatiladi.",
+   "cooking_method_ru": "Мелкие пельмени с мясом отвариваются в воде.",
+   "cooking_method_en": "Small meat dumplings boiled in water.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 400,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 150,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 6,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg",
+     "g": 50,
+     "name_uz": "Tuxum",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 500,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 10,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 1.05,
+   "serving_weight_g": 300,
+   "piece_weight_g": 10
+  },
+  {
+   "dish_key": "dimlama",
+   "code": "dimlama_classic",
+   "name_uz": "Dimlama",
+   "name_ru": "Димляма",
+   "name_en": "Dimlama",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классическая",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Go‘sht va sabzavotlar qatlam-qatlam qilib, o‘z sharbatida dimlanadi.",
+   "cooking_method_ru": "Мясо и овощи укладываются слоями и тушатся в собственном соку.",
+   "cooking_method_en": "Meat and vegetables layered and braised in their own juices.",
+   "ingredients": [
+    {
+     "key": "lamb",
+     "g": 700,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "potato",
+     "g": 800,
+     "name_uz": "Kartoshka",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 400,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "cabbage",
+     "g": 800,
+     "name_uz": "Karam",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato",
+     "g": 300,
+     "name_uz": "Pomidor",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "bell_pepper_red",
+     "g": 300,
+     "name_uz": "Bolg‘ar qalampiri",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "eggplant",
+     "g": 300,
+     "name_uz": "Baqlajon",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 60,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "garlic",
+     "g": 40,
+     "name_uz": "Sarimsoq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 25,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 400,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "qozon_kabob",
+   "code": "qozon_kabob_lamb",
+   "name_uz": "Qozon kabob",
+   "name_ru": "Казан-кабоб",
+   "name_en": "Kazan kabob",
+   "variant_uz": "Qo‘y go‘shti va kartoshka",
+   "variant_ru": "Баранина с картофелем",
+   "variant_en": "Lamb with potatoes",
+   "region": null,
+   "cooking_method_uz": "Go‘sht qozonda qovurilib, kartoshka alohida yog‘da qovurilib qo‘shiladi.",
+   "cooking_method_ru": "Мясо обжаривается в казане, картофель жарится отдельно и добавляется.",
+   "cooking_method_en": "Meat fried in a kazan, potatoes fried separately and combined.",
+   "ingredients": [
+    {
+     "key": "lamb",
+     "g": 1000,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "potato",
+     "g": 1000,
+     "name_uz": "Kartoshka",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 250,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 0.6
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 20,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 5,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.7,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "dolma",
+   "code": "dolma_grape_leaves",
+   "name_uz": "Do‘lma",
+   "name_ru": "Долма",
+   "name_en": "Dolma",
+   "variant_uz": "Uzum bargida",
+   "variant_ru": "В виноградных листьях",
+   "variant_en": "In grape leaves",
+   "region": null,
+   "cooking_method_uz": "Uzum bargiga qiyma va guruch o‘ralib, suvda dimlanadi.",
+   "cooking_method_ru": "Фарш с рисом заворачивается в виноградные листья и тушится.",
+   "cooking_method_en": "Minced meat and rice wrapped in grape leaves and braised.",
+   "ingredients": [
+    {
+     "key": "grape_leaves",
+     "g": 250,
+     "name_uz": "Uzum bargi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 500,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "rice_white",
+     "g": 150,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato_paste",
+     "g": 30,
+     "name_uz": "Tomat pastasi",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 40,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 12,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 600,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.75,
+   "serving_weight_g": 250,
+   "piece_weight_g": 35
+  },
+  {
+   "dish_key": "moshxorda",
+   "code": "moshxorda_classic",
+   "name_uz": "Moshxo‘rda",
+   "name_ru": "Машхурда",
+   "name_en": "Mashkhurda",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классическая",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Mosh, guruch, go‘sht va sabzavotlardan qaynatilgan quyuq sho‘rva.",
+   "cooking_method_ru": "Густой суп из маша, риса, мяса и овощей.",
+   "cooking_method_en": "Thick soup of mung beans, rice, meat and vegetables.",
+   "ingredients": [
+    {
+     "key": "mung_bean",
+     "g": 250,
+     "name_uz": "Mosh",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "rice_white",
+     "g": 150,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 300,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 60,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 150,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "carrot",
+     "g": 150,
+     "name_uz": "Sabzi",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "potato",
+     "g": 200,
+     "name_uz": "Kartoshka",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "tomato",
+     "g": 150,
+     "name_uz": "Pomidor",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 2500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 18,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 450,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "gumma",
+   "code": "gumma_liver",
+   "name_uz": "Gumma",
+   "name_ru": "Гумма",
+   "name_en": "Gumma",
+   "variant_uz": "Jigarli, qovurilgan",
+   "variant_ru": "С печенью, жареная",
+   "variant_en": "Fried, liver filling",
+   "region": null,
+   "cooking_method_uz": "Xamirturushli xamirga jigar-go‘sht solinib, ko‘p yog‘da qovuriladi.",
+   "cooking_method_ru": "Дрожжевое тесто с печенью и мясом, жарится во фритюре.",
+   "cooking_method_en": "Yeast dough with liver and meat filling, deep-fried.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 250,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 8,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "yeast",
+     "g": 8,
+     "name_uz": "Xamirturush",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "beef_liver",
+     "g": 300,
+     "name_uz": "Mol jigari",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 200,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 8,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 300,
+     "name_uz": "Paxta yog‘i (qovurish uchun)",
+     "state": null,
+     "retention": 0.2
+    }
+   ],
+   "yield_factor_estimate": 0.9,
+   "serving_weight_g": 200,
+   "piece_weight_g": 100
+  },
+  {
+   "dish_key": "beshbarmoq",
+   "code": "beshbarmoq_horse",
+   "name_uz": "Beshbarmoq",
+   "name_ru": "Бешбармак",
+   "name_en": "Beshbarmak",
+   "variant_uz": "Ot go‘shtli",
+   "variant_ru": "С кониной",
+   "variant_en": "With horse meat",
+   "region": null,
+   "cooking_method_uz": "Qaynatilgan go‘sht va keng to‘rtburchak xamir, piyozli sous bilan.",
+   "cooking_method_ru": "Отварное мясо с широкими листами теста и луковым соусом.",
+   "cooking_method_en": "Boiled meat with wide dough sheets and onion sauce.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 200,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 6,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg",
+     "g": 50,
+     "name_uz": "Tuxum",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "horse",
+     "g": 1000,
+     "name_uz": "Ot go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 20,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.8,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "halim",
+   "code": "halim_classic",
+   "name_uz": "Halim",
+   "name_ru": "Халим",
+   "name_en": "Halim",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классический",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Bug‘doy va go‘sht uzoq qaynatilib, bir xil massa bo‘lguncha eziladi.",
+   "cooking_method_ru": "Пшеница и мясо долго варятся и перетираются в однородную массу.",
+   "cooking_method_en": "Wheat and meat simmered for hours and beaten smooth.",
+   "ingredients": [
+    {
+     "key": "wheat_grain",
+     "g": 500,
+     "name_uz": "Bug‘doy",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "lamb",
+     "g": 700,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 3000,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 20,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "butter",
+     "g": 80,
+     "name_uz": "Sariyog‘",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.6,
+   "serving_weight_g": 350,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "qovurma",
+   "code": "qovurma_lamb",
+   "name_uz": "Qovurma",
+   "name_ru": "Ковурма",
+   "name_en": "Kovurma",
+   "variant_uz": "Qo‘y go‘shtli",
+   "variant_ru": "Из баранины",
+   "variant_en": "Lamb",
+   "region": null,
+   "cooking_method_uz": "Go‘sht piyoz bilan yog‘da qovuriladi.",
+   "cooking_method_ru": "Мясо обжаривается в масле с луком.",
+   "cooking_method_en": "Meat fried in oil with onion.",
+   "ingredients": [
+    {
+     "key": "lamb",
+     "g": 1000,
+     "name_uz": "Qo‘y go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 150,
+     "name_uz": "Paxta yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 15,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.7,
+   "serving_weight_g": 200,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "tuxum_barak",
+   "code": "tuxum_barak_classic",
+   "name_uz": "Tuxum barak",
+   "name_ru": "Тухум барак",
+   "name_en": "Tukhum barak",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классический",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Xamir ichiga tuxum-sut aralashmasi quyilib, suvda qaynatiladi; sariyog‘ bilan tortiladi.",
+   "cooking_method_ru": "Тесто с начинкой из яиц и молока отваривается; подаётся с маслом.",
+   "cooking_method_en": "Dough parcels filled with egg-milk mixture, boiled, served with butter.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 300,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 130,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 4,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg",
+     "g": 400,
+     "name_uz": "Tuxum",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "milk",
+     "g": 150,
+     "name_uz": "Sut",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "butter",
+     "g": 50,
+     "name_uz": "Sariyog‘",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 5,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 1.0,
+   "serving_weight_g": 250,
+   "piece_weight_g": 40
+  },
+  {
+   "dish_key": "goshtli_pirog",
+   "code": "goshtli_pirog_baked",
+   "name_uz": "Go‘shtli pirog",
+   "name_ru": "Пирог с мясом",
+   "name_en": "Meat pie",
+   "variant_uz": "Pechda pishirilgan",
+   "variant_ru": "Печёный",
+   "variant_en": "Baked",
+   "region": null,
+   "cooking_method_uz": "Xamirturushli xamirga qiyma-piyoz solinib, pechda pishiriladi.",
+   "cooking_method_ru": "Дрожжевое тесто с мясным фаршем и луком, выпекается в духовке.",
+   "cooking_method_en": "Yeast dough with minced meat and onion, oven-baked.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 500,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "milk",
+     "g": 250,
+     "name_uz": "Sut",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "egg",
+     "g": 50,
+     "name_uz": "Tuxum",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "butter",
+     "g": 80,
+     "name_uz": "Sariyog‘",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "sugar",
+     "g": 15,
+     "name_uz": "Shakar",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "yeast",
+     "g": 8,
+     "name_uz": "Xamirturush",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 10,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "beef",
+     "g": 400,
+     "name_uz": "Mol go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 2,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 150,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "sutli_botqa",
+   "code": "sutli_botqa_rice",
+   "name_uz": "Sutli bo‘tqa",
+   "name_ru": "Молочная каша",
+   "name_en": "Milk porridge",
+   "variant_uz": "Guruchli",
+   "variant_ru": "Рисовая",
+   "variant_en": "Rice",
+   "region": null,
+   "cooking_method_uz": "Guruch suv va sutda qaynatiladi, shakar va sariyog‘ qo‘shiladi.",
+   "cooking_method_ru": "Рис варится в воде и молоке, добавляются сахар и масло.",
+   "cooking_method_en": "Rice simmered in water and milk, sugar and butter added.",
+   "ingredients": [
+    {
+     "key": "rice_white",
+     "g": 200,
+     "name_uz": "Guruch",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "milk",
+     "g": 1000,
+     "name_uz": "Sut",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 400,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "sugar",
+     "g": 40,
+     "name_uz": "Shakar",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "butter",
+     "g": 30,
+     "name_uz": "Sariyog‘",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 3,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.8,
+   "serving_weight_g": 300,
+   "piece_weight_g": null
+  }
+ ]
+}

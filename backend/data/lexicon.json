@@ -1,0 +1,2507 @@
+{
+ "prep_states": {
+  "raw": {
+   "uz": "xom",
+   "ru": "сырой"
+  },
+  "boiled": {
+   "uz": "qaynatilgan",
+   "ru": "варёный"
+  },
+  "steamed": {
+   "uz": "bug‘da pishirilgan",
+   "ru": "на пару"
+  },
+  "baked": {
+   "uz": "pechda pishirilgan",
+   "ru": "запечённый"
+  },
+  "roasted": {
+   "uz": "qovurilgan (pechda)",
+   "ru": "жареный в духовке"
+  },
+  "fried": {
+   "uz": "yog‘da qovurilgan",
+   "ru": "жареный"
+  },
+  "deep_fried": {
+   "uz": "ko‘p yog‘da qovurilgan",
+   "ru": "жареный во фритюре"
+  },
+  "grilled": {
+   "uz": "grilda pishirilgan",
+   "ru": "на гриле"
+  },
+  "broiled": {
+   "uz": "grilda pishirilgan",
+   "ru": "на гриле"
+  },
+  "stewed": {
+   "uz": "dimlangan",
+   "ru": "тушёный"
+  },
+  "braised": {
+   "uz": "dimlangan",
+   "ru": "тушёный"
+  },
+  "poached": {
+   "uz": "suvda pishirilgan",
+   "ru": "припущенный"
+  },
+  "scrambled": {
+   "uz": "quymoq (skrembl)",
+   "ru": "яичница-болтунья"
+  },
+  "microwaved": {
+   "uz": "mikroto‘lqinda pishirilgan",
+   "ru": "в микроволновке"
+  },
+  "dried": {
+   "uz": "quritilgan",
+   "ru": "сушёный"
+  },
+  "canned": {
+   "uz": "konservalangan",
+   "ru": "консервированный"
+  },
+  "frozen": {
+   "uz": "muzlatilgan",
+   "ru": "замороженный"
+  },
+  "smoked": {
+   "uz": "dudlangan",
+   "ru": "копчёный"
+  },
+  "cooked": {
+   "uz": "pishirilgan",
+   "ru": "приготовленный"
+  },
+  "prepared": {
+   "uz": "tayyorlangan",
+   "ru": "готовый"
+  }
+ },
+ "foods": [
+  {
+   "match": "apples",
+   "key": "apple",
+   "uz": "Olma",
+   "ru": "Яблоко",
+   "en": "Apple",
+   "synonyms": {
+    "uz": [
+     "olmalar"
+    ],
+    "ru": [
+     "яблоки"
+    ],
+    "en": [
+     "apples"
+    ]
+   },
+   "canonical": "Apples, raw, with skin"
+  },
+  {
+   "match": "bananas",
+   "key": "banana",
+   "uz": "Banan",
+   "ru": "Банан",
+   "en": "Banana",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "бананы"
+    ],
+    "en": [
+     "bananas"
+    ]
+   },
+   "canonical": "Bananas, raw"
+  },
+  {
+   "match": "apricots",
+   "key": "apricot",
+   "uz": "O‘rik",
+   "ru": "Абрикос",
+   "en": "Apricot",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "абрикосы",
+     "урюк",
+     "курага"
+    ],
+    "en": [
+     "apricots"
+    ]
+   },
+   "canonical": "Apricots, raw"
+  },
+  {
+   "match": "peaches",
+   "key": "peach",
+   "uz": "Shaftoli",
+   "ru": "Персик",
+   "en": "Peach",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "персики"
+    ],
+    "en": [
+     "peaches"
+    ]
+   },
+   "canonical": "Peaches, yellow, raw"
+  },
+  {
+   "match": "pears",
+   "key": "pear",
+   "uz": "Nok",
+   "ru": "Груша",
+   "en": "Pear",
+   "synonyms": {
+    "uz": [
+     "noklar"
+    ],
+    "ru": [
+     "груши"
+    ],
+    "en": [
+     "pears"
+    ]
+   },
+   "canonical": "Pears, raw"
+  },
+  {
+   "match": "plums",
+   "key": "plum",
+   "uz": "Olxo‘ri",
+   "ru": "Слива",
+   "en": "Plum",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "сливы"
+    ],
+    "en": [
+     "plums"
+    ]
+   },
+   "canonical": "Plums, raw"
+  },
+  {
+   "match": "cherries, sweet",
+   "key": "cherry_sweet",
+   "uz": "Gilos",
+   "ru": "Черешня",
+   "en": "Sweet cherry",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "cherries"
+    ]
+   },
+   "canonical": "Cherries, sweet, raw"
+  },
+  {
+   "match": "cherries, sour",
+   "key": "cherry_sour",
+   "uz": "Olcha",
+   "ru": "Вишня",
+   "en": "Sour cherry",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "sour cherries"
+    ]
+   },
+   "canonical": "Cherries, sour, red, raw"
+  },
+  {
+   "match": "grapes",
+   "key": "grape",
+   "uz": "Uzum",
+   "ru": "Виноград",
+   "en": "Grapes",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "grape"
+    ]
+   },
+   "canonical": "Grapes, red or green"
+  },
+  {
+   "match": "raisins",
+   "key": "raisin",
+   "uz": "Mayiz",
+   "ru": "Изюм",
+   "en": "Raisins",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "кишмиш"
+    ],
+    "en": [
+     "raisin"
+    ]
+   },
+   "canonical": "Raisins, seedless"
+  },
+  {
+   "match": "melons, cantaloupe",
+   "key": "melon_cantaloupe",
+   "uz": "Qovun (kantalupa)",
+   "ru": "Дыня (канталупа)",
+   "en": "Cantaloupe melon",
+   "synonyms": {
+    "uz": [
+     "qovun"
+    ],
+    "ru": [
+     "дыня"
+    ],
+    "en": [
+     "melon"
+    ]
+   },
+   "canonical": "Melons, cantaloupe, raw"
+  },
+  {
+   "match": "melons, honeydew",
+   "key": "melon_honeydew",
+   "uz": "Qovun",
+   "ru": "Дыня",
+   "en": "Honeydew melon",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "дыня"
+    ],
+    "en": [
+     "melon"
+    ]
+   },
+   "canonical": "Melons, honeydew, raw"
+  },
+  {
+   "match": "watermelon",
+   "key": "watermelon",
+   "uz": "Tarvuz",
+   "ru": "Арбуз",
+   "en": "Watermelon",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Watermelon, raw"
+  },
+  {
+   "match": "pomegranates",
+   "key": "pomegranate",
+   "uz": "Anor",
+   "ru": "Гранат",
+   "en": "Pomegranate",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "pomegranates"
+    ]
+   },
+   "canonical": "Pomegranates, raw"
+  },
+  {
+   "match": "persimmons",
+   "key": "persimmon",
+   "uz": "Xurmo",
+   "ru": "Хурма",
+   "en": "Persimmon",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "persimmons"
+    ]
+   },
+   "canonical": "Persimmons, japanese, raw"
+  },
+  {
+   "match": "figs",
+   "key": "fig",
+   "uz": "Anjir",
+   "ru": "Инжир",
+   "en": "Fig",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "figs"
+    ]
+   },
+   "canonical": "Figs, raw"
+  },
+  {
+   "match": "quinces",
+   "key": "quince",
+   "uz": "Behi",
+   "ru": "Айва",
+   "en": "Quince",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "quinces"
+    ]
+   },
+   "canonical": "Quinces, raw"
+  },
+  {
+   "match": "lemons",
+   "key": "lemon",
+   "uz": "Limon",
+   "ru": "Лимон",
+   "en": "Lemon",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "лимоны"
+    ],
+    "en": [
+     "lemons"
+    ]
+   },
+   "canonical": "Lemons, raw, without peel"
+  },
+  {
+   "match": "oranges",
+   "key": "orange",
+   "uz": "Apelsin",
+   "ru": "Апельсин",
+   "en": "Orange",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "апельсины"
+    ],
+    "en": [
+     "oranges"
+    ]
+   },
+   "canonical": "Oranges, raw, all commercial varieties"
+  },
+  {
+   "match": "tangerines",
+   "key": "tangerine",
+   "uz": "Mandarin",
+   "ru": "Мандарин",
+   "en": "Tangerine",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "мандарины"
+    ],
+    "en": [
+     "mandarin"
+    ]
+   },
+   "canonical": "Tangerines, (mandarin oranges), raw"
+  },
+  {
+   "match": "kiwifruit",
+   "key": "kiwi",
+   "uz": "Kivi",
+   "ru": "Киви",
+   "en": "Kiwi",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "kiwifruit"
+    ]
+   },
+   "canonical": "Kiwifruit, green, raw"
+  },
+  {
+   "match": "strawberries",
+   "key": "strawberry",
+   "uz": "Qulupnay",
+   "ru": "Клубника",
+   "en": "Strawberry",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "земляника"
+    ],
+    "en": [
+     "strawberries"
+    ]
+   },
+   "canonical": "Strawberries, raw"
+  },
+  {
+   "match": "raspberries",
+   "key": "raspberry",
+   "uz": "Malina",
+   "ru": "Малина",
+   "en": "Raspberry",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "raspberries"
+    ]
+   },
+   "canonical": "Raspberries, raw"
+  },
+  {
+   "match": "blueberries",
+   "key": "blueberry",
+   "uz": "Chernika",
+   "ru": "Черника",
+   "en": "Blueberry",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "голубика"
+    ],
+    "en": [
+     "blueberries"
+    ]
+   },
+   "canonical": "Blueberries, raw"
+  },
+  {
+   "match": "mulberries",
+   "key": "mulberry",
+   "uz": "Tut",
+   "ru": "Шелковица",
+   "en": "Mulberry",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "тутовник"
+    ],
+    "en": [
+     "mulberries"
+    ]
+   },
+   "canonical": "Mulberries, raw"
+  },
+  {
+   "match": "dates",
+   "key": "date",
+   "uz": "Xurmo (finik)",
+   "ru": "Финики",
+   "en": "Dates",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "финик"
+    ],
+    "en": [
+     "date"
+    ]
+   },
+   "canonical": "Dates, medjool"
+  },
+  {
+   "match": "pineapple",
+   "key": "pineapple",
+   "uz": "Ananas",
+   "ru": "Ананас",
+   "en": "Pineapple",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Pineapple, raw, all varieties"
+  },
+  {
+   "match": "avocados",
+   "key": "avocado",
+   "uz": "Avokado",
+   "ru": "Авокадо",
+   "en": "Avocado",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "avocados"
+    ]
+   },
+   "canonical": "Avocados, raw, all commercial varieties"
+  },
+  {
+   "match": "potatoes",
+   "key": "potato",
+   "uz": "Kartoshka",
+   "ru": "Картофель",
+   "en": "Potato",
+   "synonyms": {
+    "uz": [
+     "kartofel"
+    ],
+    "ru": [
+     "картошка"
+    ],
+    "en": [
+     "potatoes"
+    ]
+   },
+   "canonical": "Potatoes, flesh and skin, raw"
+  },
+  {
+   "match": "sweet potato",
+   "key": "sweet_potato",
+   "uz": "Batat",
+   "ru": "Батат",
+   "en": "Sweet potato",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "сладкий картофель"
+    ],
+    "en": [
+     "yam"
+    ]
+   },
+   "canonical": "Sweet potato, raw, unprepared"
+  },
+  {
+   "match": "tomatoes",
+   "key": "tomato",
+   "uz": "Pomidor",
+   "ru": "Помидор",
+   "en": "Tomato",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "томат",
+     "помидоры"
+    ],
+    "en": [
+     "tomatoes"
+    ]
+   },
+   "canonical": "Tomatoes, red, ripe, raw, year round average"
+  },
+  {
+   "match": "cucumber",
+   "key": "cucumber",
+   "uz": "Bodring",
+   "ru": "Огурец",
+   "en": "Cucumber",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "огурцы"
+    ],
+    "en": [
+     "cucumbers"
+    ]
+   },
+   "canonical": "Cucumber, with peel, raw"
+  },
+  {
+   "match": "onions, spring",
+   "key": "onion_green",
+   "uz": "Ko‘k piyoz",
+   "ru": "Зелёный лук",
+   "en": "Green onion",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "scallions",
+     "spring onion"
+    ]
+   },
+   "canonical": "Onions, spring or scallions (includes tops and bulb), raw"
+  },
+  {
+   "match": "onions",
+   "key": "onion",
+   "uz": "Piyoz",
+   "ru": "Лук репчатый",
+   "en": "Onion",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "лук"
+    ],
+    "en": [
+     "onions"
+    ]
+   },
+   "canonical": "Onions, raw"
+  },
+  {
+   "match": "carrots",
+   "key": "carrot",
+   "uz": "Sabzi",
+   "ru": "Морковь",
+   "en": "Carrot",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "морковка"
+    ],
+    "en": [
+     "carrots"
+    ]
+   },
+   "canonical": "Carrots, raw"
+  },
+  {
+   "match": "cabbage",
+   "key": "cabbage",
+   "uz": "Karam",
+   "ru": "Капуста",
+   "en": "Cabbage",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Cabbage, raw"
+  },
+  {
+   "match": "cauliflower",
+   "key": "cauliflower",
+   "uz": "Gulkaram",
+   "ru": "Цветная капуста",
+   "en": "Cauliflower",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Cauliflower, raw"
+  },
+  {
+   "match": "broccoli",
+   "key": "broccoli",
+   "uz": "Brokkoli",
+   "ru": "Брокколи",
+   "en": "Broccoli",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Broccoli, raw"
+  },
+  {
+   "match": "eggplant",
+   "key": "eggplant",
+   "uz": "Baqlajon",
+   "ru": "Баклажан",
+   "en": "Eggplant",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "баклажаны"
+    ],
+    "en": [
+     "aubergine"
+    ]
+   },
+   "canonical": "Eggplant, raw"
+  },
+  {
+   "match": "squash, summer",
+   "key": "zucchini",
+   "uz": "Qovoqcha (kabachok)",
+   "ru": "Кабачок",
+   "en": "Zucchini",
+   "synonyms": {
+    "uz": [
+     "kabachok"
+    ],
+    "ru": [
+     "цуккини"
+    ],
+    "en": [
+     "courgette"
+    ]
+   },
+   "canonical": "Squash, summer, zucchini, includes skin, raw"
+  },
+  {
+   "match": "pumpkin",
+   "key": "pumpkin",
+   "uz": "Qovoq",
+   "ru": "Тыква",
+   "en": "Pumpkin",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Pumpkin, raw"
+  },
+  {
+   "match": "peppers, sweet, red",
+   "key": "bell_pepper_red",
+   "uz": "Bolg‘ar qalampiri (qizil)",
+   "ru": "Перец сладкий красный",
+   "en": "Red bell pepper",
+   "synonyms": {
+    "uz": [
+     "bolgar qalampir"
+    ],
+    "ru": [
+     "болгарский перец"
+    ],
+    "en": [
+     "bell pepper"
+    ]
+   },
+   "canonical": "Peppers, sweet, red, raw"
+  },
+  {
+   "match": "peppers, sweet, green",
+   "key": "bell_pepper_green",
+   "uz": "Bolg‘ar qalampiri (yashil)",
+   "ru": "Перец сладкий зелёный",
+   "en": "Green bell pepper",
+   "synonyms": {
+    "uz": [
+     "bolgar qalampir"
+    ],
+    "ru": [
+     "болгарский перец"
+    ],
+    "en": [
+     "bell pepper"
+    ]
+   },
+   "canonical": "Peppers, sweet, green, raw"
+  },
+  {
+   "match": "peppers, hot chili",
+   "key": "chili_pepper",
+   "uz": "Achchiq qalampir",
+   "ru": "Острый перец",
+   "en": "Chili pepper",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "перец чили"
+    ],
+    "en": [
+     "chili"
+    ]
+   },
+   "canonical": "Peppers, hot chili, red, raw"
+  },
+  {
+   "match": "garlic",
+   "key": "garlic",
+   "uz": "Sarimsoq",
+   "ru": "Чеснок",
+   "en": "Garlic",
+   "synonyms": {
+    "uz": [
+     "sarimsoqpiyoz"
+    ],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Garlic, raw"
+  },
+  {
+   "match": "radishes",
+   "key": "radish",
+   "uz": "Rediska",
+   "ru": "Редис",
+   "en": "Radish",
+   "synonyms": {
+    "uz": [
+     "turp"
+    ],
+    "ru": [
+     "редиска",
+     "редька"
+    ],
+    "en": [
+     "radishes"
+    ]
+   },
+   "canonical": "Radishes, raw"
+  },
+  {
+   "match": "turnips",
+   "key": "turnip",
+   "uz": "Sholg‘om",
+   "ru": "Репа",
+   "en": "Turnip",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "turnips"
+    ]
+   },
+   "canonical": "Turnips, raw"
+  },
+  {
+   "match": "beets",
+   "key": "beet",
+   "uz": "Lavlagi",
+   "ru": "Свёкла",
+   "en": "Beetroot",
+   "synonyms": {
+    "uz": [
+     "qizilcha"
+    ],
+    "ru": [
+     "свекла"
+    ],
+    "en": [
+     "beets"
+    ]
+   },
+   "canonical": "Beets, raw"
+  },
+  {
+   "match": "spinach",
+   "key": "spinach",
+   "uz": "Ismaloq",
+   "ru": "Шпинат",
+   "en": "Spinach",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Spinach, raw"
+  },
+  {
+   "match": "lettuce",
+   "key": "lettuce",
+   "uz": "Salat bargi",
+   "ru": "Салат листовой",
+   "en": "Lettuce",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Lettuce, green leaf, raw"
+  },
+  {
+   "match": "dill weed",
+   "key": "dill",
+   "uz": "Shivit",
+   "ru": "Укроп",
+   "en": "Dill",
+   "synonyms": {
+    "uz": [
+     "ukrop"
+    ],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Dill weed, fresh"
+  },
+  {
+   "match": "parsley",
+   "key": "parsley",
+   "uz": "Petrushka",
+   "ru": "Петрушка",
+   "en": "Parsley",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Parsley, fresh"
+  },
+  {
+   "match": "coriander (cilantro) leaves",
+   "key": "coriander_leaves",
+   "uz": "Kashnich",
+   "ru": "Кинза",
+   "en": "Cilantro",
+   "synonyms": {
+    "uz": [
+     "kinza"
+    ],
+    "ru": [
+     "кориандр"
+    ],
+    "en": [
+     "coriander"
+    ]
+   },
+   "canonical": "Coriander (cilantro) leaves, raw"
+  },
+  {
+   "match": "mushrooms",
+   "key": "mushroom",
+   "uz": "Qo‘ziqorin",
+   "ru": "Грибы",
+   "en": "Mushrooms",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "шампиньоны"
+    ],
+    "en": [
+     "mushroom"
+    ]
+   },
+   "canonical": "Mushrooms, white, raw"
+  },
+  {
+   "match": "corn, sweet",
+   "key": "corn_sweet",
+   "uz": "Makkajo‘xori",
+   "ru": "Кукуруза",
+   "en": "Sweet corn",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "corn"
+    ]
+   },
+   "canonical": "Corn, sweet, yellow, raw"
+  },
+  {
+   "match": "peas, green",
+   "key": "peas_green",
+   "uz": "Ko‘k no‘xat",
+   "ru": "Зелёный горошек",
+   "en": "Green peas",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "горошек"
+    ],
+    "en": [
+     "peas"
+    ]
+   },
+   "canonical": "Peas, green, raw"
+  },
+  {
+   "match": "beef",
+   "key": "beef",
+   "uz": "Mol go‘shti",
+   "ru": "Говядина",
+   "en": "Beef",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Beef, ground, 80% lean meat / 20% fat, raw"
+  },
+  {
+   "match": "lamb",
+   "key": "lamb",
+   "uz": "Qo‘y go‘shti",
+   "ru": "Баранина",
+   "en": "Lamb",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "mutton"
+    ]
+   },
+   "canonical": "Lamb, domestic, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw"
+  },
+  {
+   "match": "veal",
+   "key": "veal",
+   "uz": "Buzoq go‘shti",
+   "ru": "Телятина",
+   "en": "Veal",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Veal, composite of trimmed retail cuts, separable lean and fat, raw"
+  },
+  {
+   "match": "pork",
+   "key": "pork",
+   "uz": "Cho‘chqa go‘shti",
+   "ru": "Свинина",
+   "en": "Pork",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder), separable lean and fat, raw"
+  },
+  {
+   "match": "game meat, horse",
+   "key": "horse",
+   "uz": "Ot go‘shti",
+   "ru": "Конина",
+   "en": "Horse meat",
+   "synonyms": {
+    "uz": [
+     "qazi"
+    ],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Game meat, horse, raw"
+  },
+  {
+   "match": "chicken",
+   "key": "chicken",
+   "uz": "Tovuq go‘shti",
+   "ru": "Курица",
+   "en": "Chicken",
+   "synonyms": {
+    "uz": [
+     "tovuq"
+    ],
+    "ru": [
+     "курятина"
+    ],
+    "en": []
+   },
+   "canonical": "Chicken, broilers or fryers, meat and skin, raw"
+  },
+  {
+   "match": "turkey",
+   "key": "turkey",
+   "uz": "Kurka go‘shti",
+   "ru": "Индейка",
+   "en": "Turkey",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Turkey, whole, meat and skin, raw"
+  },
+  {
+   "match": "duck",
+   "key": "duck",
+   "uz": "O‘rdak go‘shti",
+   "ru": "Утка",
+   "en": "Duck",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Duck, domesticated, meat and skin, raw"
+  },
+  {
+   "match": "fish, salmon",
+   "key": "salmon",
+   "uz": "Losos",
+   "ru": "Лосось",
+   "en": "Salmon",
+   "synonyms": {
+    "uz": [
+     "qizil baliq"
+    ],
+    "ru": [
+     "сёмга",
+     "семга"
+    ],
+    "en": []
+   },
+   "canonical": "Fish, salmon, Atlantic, farmed, raw"
+  },
+  {
+   "match": "fish, carp",
+   "key": "carp",
+   "uz": "Zog‘ora baliq",
+   "ru": "Карп",
+   "en": "Carp",
+   "synonyms": {
+    "uz": [
+     "sazan"
+    ],
+    "ru": [
+     "сазан"
+    ],
+    "en": []
+   },
+   "canonical": "Fish, carp, raw"
+  },
+  {
+   "match": "fish, catfish",
+   "key": "catfish",
+   "uz": "Laqqa baliq",
+   "ru": "Сом",
+   "en": "Catfish",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Fish, catfish, channel, wild, raw"
+  },
+  {
+   "match": "fish, pike",
+   "key": "pike",
+   "uz": "Cho‘rtan baliq",
+   "ru": "Щука",
+   "en": "Pike",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Fish, pike, northern, raw"
+  },
+  {
+   "match": "fish, trout",
+   "key": "trout",
+   "uz": "Gulmohi (forel)",
+   "ru": "Форель",
+   "en": "Trout",
+   "synonyms": {
+    "uz": [
+     "forel"
+    ],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Fish, trout, rainbow, farmed, raw"
+  },
+  {
+   "match": "fish, tuna",
+   "key": "tuna",
+   "uz": "Tunes",
+   "ru": "Тунец",
+   "en": "Tuna",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Fish, tuna, fresh, yellowfin, raw"
+  },
+  {
+   "match": "fish, mackerel",
+   "key": "mackerel",
+   "uz": "Skumbriya",
+   "ru": "Скумбрия",
+   "en": "Mackerel",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Fish, mackerel, Atlantic, raw"
+  },
+  {
+   "match": "fish, herring",
+   "key": "herring",
+   "uz": "Seld",
+   "ru": "Сельдь",
+   "en": "Herring",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "селёдка"
+    ],
+    "en": []
+   },
+   "canonical": "Fish, herring, Atlantic, raw"
+  },
+  {
+   "match": "fish, cod",
+   "key": "cod",
+   "uz": "Treska",
+   "ru": "Треска",
+   "en": "Cod",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Fish, cod, Atlantic, raw"
+  },
+  {
+   "match": "crustaceans, shrimp",
+   "key": "shrimp",
+   "uz": "Krevetka",
+   "ru": "Креветки",
+   "en": "Shrimp",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "креветка"
+    ],
+    "en": [
+     "prawn"
+    ]
+   },
+   "canonical": "Crustaceans, shrimp, raw"
+  },
+  {
+   "match": "mollusks, squid",
+   "key": "squid",
+   "uz": "Kalmar",
+   "ru": "Кальмар",
+   "en": "Squid",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "calamari"
+    ]
+   },
+   "canonical": "Mollusks, squid, mixed species, raw"
+  },
+  {
+   "match": "milk",
+   "key": "milk",
+   "uz": "Sut",
+   "ru": "Молоко",
+   "en": "Milk",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Milk, whole, 3.25% milkfat, with added vitamin D"
+  },
+  {
+   "match": "yogurt",
+   "key": "yogurt",
+   "uz": "Yogurt",
+   "ru": "Йогурт",
+   "en": "Yogurt",
+   "synonyms": {
+    "uz": [
+     "qatiq"
+    ],
+    "ru": [
+     "катык"
+    ],
+    "en": [
+     "yoghurt"
+    ]
+   },
+   "canonical": "Yogurt, plain, whole milk"
+  },
+  {
+   "match": "kefir",
+   "key": "kefir",
+   "uz": "Kefir",
+   "ru": "Кефир",
+   "en": "Kefir",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Kefir, lowfat, plain"
+  },
+  {
+   "match": "cheese, cottage",
+   "key": "cottage_cheese",
+   "uz": "Tvorog",
+   "ru": "Творог",
+   "en": "Cottage cheese",
+   "synonyms": {
+    "uz": [
+     "suzma"
+    ],
+    "ru": [
+     "творог"
+    ],
+    "en": []
+   },
+   "canonical": "Cheese, cottage, creamed, large or small curd"
+  },
+  {
+   "match": "cheese, feta",
+   "key": "feta",
+   "uz": "Brinza (feta)",
+   "ru": "Брынза (фета)",
+   "en": "Feta cheese",
+   "synonyms": {
+    "uz": [
+     "brinza"
+    ],
+    "ru": [
+     "брынза"
+    ],
+    "en": []
+   },
+   "canonical": "Cheese, feta"
+  },
+  {
+   "match": "cheese, cheddar",
+   "key": "cheddar",
+   "uz": "Pishloq (chedder)",
+   "ru": "Сыр чеддер",
+   "en": "Cheddar cheese",
+   "synonyms": {
+    "uz": [
+     "pishloq"
+    ],
+    "ru": [
+     "сыр"
+    ],
+    "en": [
+     "cheese"
+    ]
+   },
+   "canonical": "Cheese, cheddar"
+  },
+  {
+   "match": "cheese, mozzarella",
+   "key": "mozzarella",
+   "uz": "Pishloq (motsarella)",
+   "ru": "Сыр моцарелла",
+   "en": "Mozzarella",
+   "synonyms": {
+    "uz": [
+     "pishloq"
+    ],
+    "ru": [
+     "сыр"
+    ],
+    "en": [
+     "cheese"
+    ]
+   },
+   "canonical": "Cheese, mozzarella, whole milk"
+  },
+  {
+   "match": "cream, sour",
+   "key": "sour_cream",
+   "uz": "Smetana",
+   "ru": "Сметана",
+   "en": "Sour cream",
+   "synonyms": {
+    "uz": [
+     "qaymoq"
+    ],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Cream, sour, cultured"
+  },
+  {
+   "match": "cream",
+   "key": "cream",
+   "uz": "Qaymoq",
+   "ru": "Сливки",
+   "en": "Cream",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Cream, fluid, heavy whipping"
+  },
+  {
+   "match": "butter",
+   "key": "butter",
+   "uz": "Sariyog‘",
+   "ru": "Сливочное масло",
+   "en": "Butter",
+   "synonyms": {
+    "uz": [
+     "saryog"
+    ],
+    "ru": [
+     "масло"
+    ],
+    "en": []
+   },
+   "canonical": "Butter, salted"
+  },
+  {
+   "match": "egg, whole",
+   "key": "egg",
+   "uz": "Tuxum",
+   "ru": "Яйцо",
+   "en": "Egg",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "яйца"
+    ],
+    "en": [
+     "eggs"
+    ]
+   },
+   "canonical": "Egg, whole, raw, fresh"
+  },
+  {
+   "match": "egg, white",
+   "key": "egg_white",
+   "uz": "Tuxum oqi",
+   "ru": "Яичный белок",
+   "en": "Egg white",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "белок"
+    ],
+    "en": []
+   },
+   "canonical": "Egg, white, raw, fresh"
+  },
+  {
+   "match": "egg, yolk",
+   "key": "egg_yolk",
+   "uz": "Tuxum sarig‘i",
+   "ru": "Яичный желток",
+   "en": "Egg yolk",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "желток"
+    ],
+    "en": []
+   },
+   "canonical": "Egg, yolk, raw, fresh"
+  },
+  {
+   "match": "egg, quail",
+   "key": "egg_quail",
+   "uz": "Bedana tuxumi",
+   "ru": "Перепелиное яйцо",
+   "en": "Quail egg",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Egg, quail, whole, fresh, raw"
+  },
+  {
+   "match": "rice, white",
+   "key": "rice_white",
+   "uz": "Guruch (oq)",
+   "ru": "Рис белый",
+   "en": "White rice",
+   "synonyms": {
+    "uz": [
+     "guruch"
+    ],
+    "ru": [
+     "рис"
+    ],
+    "en": [
+     "rice"
+    ]
+   },
+   "canonical": "Rice, white, long-grain, regular, raw, enriched"
+  },
+  {
+   "match": "rice, brown",
+   "key": "rice_brown",
+   "uz": "Guruch (qo‘ng‘ir)",
+   "ru": "Рис бурый",
+   "en": "Brown rice",
+   "synonyms": {
+    "uz": [
+     "guruch"
+    ],
+    "ru": [
+     "рис"
+    ],
+    "en": [
+     "rice"
+    ]
+   },
+   "canonical": "Rice, brown, long-grain, raw"
+  },
+  {
+   "match": "buckwheat",
+   "key": "buckwheat",
+   "uz": "Grechka",
+   "ru": "Гречка",
+   "en": "Buckwheat",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "гречневая крупа"
+    ],
+    "en": []
+   },
+   "canonical": "Buckwheat groats, roasted, dry"
+  },
+  {
+   "match": "buckwheat groats",
+   "key": "buckwheat",
+   "uz": "Grechka",
+   "ru": "Гречка",
+   "en": "Buckwheat",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "гречневая крупа"
+    ],
+    "en": []
+   },
+   "canonical": "Buckwheat groats, roasted, dry"
+  },
+  {
+   "match": "oats",
+   "key": "oats",
+   "uz": "Suli",
+   "ru": "Овёс",
+   "en": "Oats",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "овсянка",
+     "геркулес"
+    ],
+    "en": [
+     "oatmeal"
+    ]
+   },
+   "canonical": "Oats"
+  },
+  {
+   "match": "cereals, oats",
+   "key": "oatmeal",
+   "uz": "Suli bo‘tqasi",
+   "ru": "Овсяная каша",
+   "en": "Oatmeal",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "овсянка"
+    ],
+    "en": [
+     "porridge"
+    ]
+   },
+   "canonical": null
+  },
+  {
+   "match": "bulgur",
+   "key": "bulgur",
+   "uz": "Bulg‘ur",
+   "ru": "Булгур",
+   "en": "Bulgur",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Bulgur, dry"
+  },
+  {
+   "match": "millet",
+   "key": "millet",
+   "uz": "Tariq",
+   "ru": "Пшено",
+   "en": "Millet",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Millet, raw"
+  },
+  {
+   "match": "barley, pearled",
+   "key": "barley",
+   "uz": "Arpa (perlovka)",
+   "ru": "Перловка",
+   "en": "Pearl barley",
+   "synonyms": {
+    "uz": [
+     "arpa"
+    ],
+    "ru": [
+     "ячмень"
+    ],
+    "en": [
+     "barley"
+    ]
+   },
+   "canonical": "Barley, pearled, raw"
+  },
+  {
+   "match": "semolina",
+   "key": "semolina",
+   "uz": "Manniy yormasi",
+   "ru": "Манка",
+   "en": "Semolina",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "манная крупа"
+    ],
+    "en": []
+   },
+   "canonical": "Semolina, enriched"
+  },
+  {
+   "match": "wheat flour, white",
+   "key": "flour_wheat",
+   "uz": "Bug‘doy uni",
+   "ru": "Пшеничная мука",
+   "en": "Wheat flour",
+   "synonyms": {
+    "uz": [
+     "un"
+    ],
+    "ru": [
+     "мука"
+    ],
+    "en": [
+     "flour"
+    ]
+   },
+   "canonical": "Wheat flour, white, all-purpose, enriched, bleached"
+  },
+  {
+   "match": "wheat flour, whole-grain",
+   "key": "flour_wholewheat",
+   "uz": "Kepakli un",
+   "ru": "Мука цельнозерновая",
+   "en": "Whole-wheat flour",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Wheat flour, whole-grain"
+  },
+  {
+   "match": "pasta",
+   "key": "pasta",
+   "uz": "Makaron",
+   "ru": "Макароны",
+   "en": "Pasta",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "паста"
+    ],
+    "en": []
+   },
+   "canonical": "Pasta, dry, enriched"
+  },
+  {
+   "match": "noodles, egg",
+   "key": "noodles_egg",
+   "uz": "Lag‘mon ugrasi (tuxumli)",
+   "ru": "Лапша яичная",
+   "en": "Egg noodles",
+   "synonyms": {
+    "uz": [
+     "ugra"
+    ],
+    "ru": [
+     "лапша"
+    ],
+    "en": [
+     "noodles"
+    ]
+   },
+   "canonical": "Noodles, egg, dry, enriched"
+  },
+  {
+   "match": "bread, white",
+   "key": "bread_white",
+   "uz": "Oq non",
+   "ru": "Белый хлеб",
+   "en": "White bread",
+   "synonyms": {
+    "uz": [
+     "non"
+    ],
+    "ru": [
+     "хлеб",
+     "батон"
+    ],
+    "en": [
+     "bread"
+    ]
+   },
+   "canonical": "Bread, white, commercially prepared"
+  },
+  {
+   "match": "bread, whole-wheat",
+   "key": "bread_wholewheat",
+   "uz": "Kepakli non",
+   "ru": "Хлеб цельнозерновой",
+   "en": "Whole-wheat bread",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Bread, whole-wheat, commercially prepared"
+  },
+  {
+   "match": "bread, rye",
+   "key": "bread_rye",
+   "uz": "Javdar non",
+   "ru": "Ржаной хлеб",
+   "en": "Rye bread",
+   "synonyms": {
+    "uz": [
+     "qora non"
+    ],
+    "ru": [
+     "чёрный хлеб"
+    ],
+    "en": []
+   },
+   "canonical": "Bread, rye"
+  },
+  {
+   "match": "bread, pita",
+   "key": "bread_pita",
+   "uz": "Pita non",
+   "ru": "Лаваш (пита)",
+   "en": "Pita bread",
+   "synonyms": {
+    "uz": [
+     "lavash"
+    ],
+    "ru": [
+     "лаваш"
+    ],
+    "en": []
+   },
+   "canonical": "Bread, pita, white, enriched"
+  },
+  {
+   "match": "chickpeas",
+   "key": "chickpea",
+   "uz": "No‘xat",
+   "ru": "Нут",
+   "en": "Chickpeas",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "garbanzo"
+    ]
+   },
+   "canonical": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+  },
+  {
+   "match": "mung beans",
+   "key": "mung_bean",
+   "uz": "Mosh",
+   "ru": "Маш",
+   "en": "Mung beans",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "mung"
+    ]
+   },
+   "canonical": "Mung beans, mature seeds, raw"
+  },
+  {
+   "match": "lentils",
+   "key": "lentil",
+   "uz": "Yasmiq",
+   "ru": "Чечевица",
+   "en": "Lentils",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Lentils, raw"
+  },
+  {
+   "match": "beans, kidney",
+   "key": "kidney_bean",
+   "uz": "Loviya",
+   "ru": "Фасоль",
+   "en": "Kidney beans",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "beans"
+    ]
+   },
+   "canonical": "Beans, kidney, all types, mature seeds, raw"
+  },
+  {
+   "match": "soybeans",
+   "key": "soybean",
+   "uz": "Soya",
+   "ru": "Соя",
+   "en": "Soybeans",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Soybeans, mature seeds, raw"
+  },
+  {
+   "match": "peas, split",
+   "key": "peas_split",
+   "uz": "Quruq no‘xat",
+   "ru": "Горох",
+   "en": "Split peas",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Peas, split, mature seeds, raw"
+  },
+  {
+   "match": "nuts, walnuts",
+   "key": "walnut",
+   "uz": "Yong‘oq",
+   "ru": "Грецкий орех",
+   "en": "Walnut",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "орех"
+    ],
+    "en": [
+     "walnuts"
+    ]
+   },
+   "canonical": "Nuts, walnuts, english"
+  },
+  {
+   "match": "nuts, almonds",
+   "key": "almond",
+   "uz": "Bodom",
+   "ru": "Миндаль",
+   "en": "Almonds",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "almond"
+    ]
+   },
+   "canonical": "Nuts, almonds"
+  },
+  {
+   "match": "nuts, pistachio",
+   "key": "pistachio",
+   "uz": "Pista",
+   "ru": "Фисташки",
+   "en": "Pistachio",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "фисташка"
+    ],
+    "en": [
+     "pistachios"
+    ]
+   },
+   "canonical": "Nuts, pistachio nuts, raw"
+  },
+  {
+   "match": "nuts, hazelnuts",
+   "key": "hazelnut",
+   "uz": "O‘rmon yong‘og‘i (funduk)",
+   "ru": "Фундук",
+   "en": "Hazelnut",
+   "synonyms": {
+    "uz": [
+     "funduk"
+    ],
+    "ru": [
+     "лесной орех"
+    ],
+    "en": []
+   },
+   "canonical": "Nuts, hazelnuts or filberts"
+  },
+  {
+   "match": "nuts, cashew",
+   "key": "cashew",
+   "uz": "Keshyu",
+   "ru": "Кешью",
+   "en": "Cashew",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Nuts, cashew nuts, raw"
+  },
+  {
+   "match": "peanuts",
+   "key": "peanut",
+   "uz": "Yer yong‘oq",
+   "ru": "Арахис",
+   "en": "Peanuts",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "peanut"
+    ]
+   },
+   "canonical": "Peanuts, all types, raw"
+  },
+  {
+   "match": "seeds, sunflower",
+   "key": "sunflower_seeds",
+   "uz": "Kungaboqar pistasi",
+   "ru": "Семечки подсолнуха",
+   "en": "Sunflower seeds",
+   "synonyms": {
+    "uz": [
+     "pista"
+    ],
+    "ru": [
+     "семечки"
+    ],
+    "en": []
+   },
+   "canonical": "Seeds, sunflower seed kernels, dried"
+  },
+  {
+   "match": "seeds, sesame",
+   "key": "sesame",
+   "uz": "Kunjut",
+   "ru": "Кунжут",
+   "en": "Sesame",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Seeds, sesame seeds, whole, dried"
+  },
+  {
+   "match": "seeds, pumpkin",
+   "key": "pumpkin_seeds",
+   "uz": "Qovoq urug‘i",
+   "ru": "Тыквенные семечки",
+   "en": "Pumpkin seeds",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Seeds, pumpkin and squash seed kernels, dried"
+  },
+  {
+   "match": "oil, cottonseed",
+   "key": "oil_cottonseed",
+   "uz": "Paxta yog‘i",
+   "ru": "Хлопковое масло",
+   "en": "Cottonseed oil",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Oil, cottonseed, salad or cooking"
+  },
+  {
+   "match": "oil, sunflower",
+   "key": "oil_sunflower",
+   "uz": "Kungaboqar yog‘i",
+   "ru": "Подсолнечное масло",
+   "en": "Sunflower oil",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Oil, sunflower, linoleic, (approx. 65%)"
+  },
+  {
+   "match": "oil, olive",
+   "key": "oil_olive",
+   "uz": "Zaytun yog‘i",
+   "ru": "Оливковое масло",
+   "en": "Olive oil",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Oil, olive, salad or cooking"
+  },
+  {
+   "match": "oil, corn",
+   "key": "oil_corn",
+   "uz": "Makkajo‘xori yog‘i",
+   "ru": "Кукурузное масло",
+   "en": "Corn oil",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Oil, corn, industrial and retail, all purpose salad or cooking"
+  },
+  {
+   "match": "lard",
+   "key": "lard",
+   "uz": "Cho‘chqa yog‘i",
+   "ru": "Свиной жир (лярд)",
+   "en": "Lard",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "сало"
+    ],
+    "en": []
+   },
+   "canonical": "Lard"
+  },
+  {
+   "match": "fat, mutton tallow",
+   "key": "lamb_tallow",
+   "uz": "Dumba yog‘i",
+   "ru": "Курдючный жир",
+   "en": "Mutton tallow",
+   "synonyms": {
+    "uz": [
+     "dumba"
+    ],
+    "ru": [
+     "курдюк"
+    ],
+    "en": []
+   },
+   "canonical": "Fat, mutton tallow"
+  },
+  {
+   "match": "beef, variety meats and by-products, liver",
+   "key": "beef_liver",
+   "uz": "Mol jigari",
+   "ru": "Говяжья печень",
+   "en": "Beef liver",
+   "synonyms": {
+    "uz": [
+     "jigar"
+    ],
+    "ru": [
+     "печень"
+    ],
+    "en": [
+     "liver"
+    ]
+   },
+   "canonical": "Beef, variety meats and by-products, liver, raw"
+  },
+  {
+   "match": "sugars, granulated",
+   "key": "sugar",
+   "uz": "Shakar",
+   "ru": "Сахар",
+   "en": "Sugar",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Sugars, granulated"
+  },
+  {
+   "match": "honey",
+   "key": "honey",
+   "uz": "Asal",
+   "ru": "Мёд",
+   "en": "Honey",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "мед"
+    ],
+    "en": []
+   },
+   "canonical": "Honey"
+  },
+  {
+   "match": "jams and preserves",
+   "key": "jam",
+   "uz": "Murabbo",
+   "ru": "Варенье",
+   "en": "Jam",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "джем"
+    ],
+    "en": []
+   },
+   "canonical": "Jams and preserves"
+  },
+  {
+   "match": "candies, milk chocolate",
+   "key": "chocolate_milk",
+   "uz": "Shokolad (sutli)",
+   "ru": "Молочный шоколад",
+   "en": "Milk chocolate",
+   "synonyms": {
+    "uz": [
+     "shokolad"
+    ],
+    "ru": [
+     "шоколад"
+    ],
+    "en": [
+     "chocolate"
+    ]
+   },
+   "canonical": "Candies, milk chocolate"
+  },
+  {
+   "match": "chocolate, dark",
+   "key": "chocolate_dark",
+   "uz": "Qora shokolad",
+   "ru": "Тёмный шоколад",
+   "en": "Dark chocolate",
+   "synonyms": {
+    "uz": [
+     "shokolad"
+    ],
+    "ru": [
+     "шоколад"
+    ],
+    "en": [
+     "chocolate"
+    ]
+   },
+   "canonical": "Chocolate, dark, 70-85% cacao solids"
+  },
+  {
+   "match": "halvah",
+   "key": "halva",
+   "uz": "Holva",
+   "ru": "Халва",
+   "en": "Halva",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "halva"
+    ]
+   },
+   "canonical": null
+  },
+  {
+   "match": "ice creams",
+   "key": "ice_cream",
+   "uz": "Muzqaymoq",
+   "ru": "Мороженое",
+   "en": "Ice cream",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Ice creams, vanilla"
+  },
+  {
+   "match": "beverages, tea, black",
+   "key": "tea_black",
+   "uz": "Qora choy",
+   "ru": "Чёрный чай",
+   "en": "Black tea",
+   "synonyms": {
+    "uz": [
+     "choy"
+    ],
+    "ru": [
+     "чай"
+    ],
+    "en": [
+     "tea"
+    ]
+   },
+   "canonical": "Beverages, tea, black, brewed, prepared with tap water"
+  },
+  {
+   "match": "beverages, tea, green",
+   "key": "tea_green",
+   "uz": "Ko‘k choy",
+   "ru": "Зелёный чай",
+   "en": "Green tea",
+   "synonyms": {
+    "uz": [
+     "choy"
+    ],
+    "ru": [
+     "чай"
+    ],
+    "en": [
+     "tea"
+    ]
+   },
+   "canonical": "Beverages, tea, green, brewed, regular"
+  },
+  {
+   "match": "beverages, coffee",
+   "key": "coffee",
+   "uz": "Qahva",
+   "ru": "Кофе",
+   "en": "Coffee",
+   "synonyms": {
+    "uz": [
+     "kofe"
+    ],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Beverages, coffee, brewed, prepared with tap water"
+  },
+  {
+   "match": "beverages, carbonated, cola",
+   "key": "cola",
+   "uz": "Kola",
+   "ru": "Кола",
+   "en": "Cola",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "soda"
+    ]
+   },
+   "canonical": "Beverages, carbonated, cola, regular"
+  },
+  {
+   "match": "beverages, water, tap",
+   "key": "water",
+   "uz": "Suv",
+   "ru": "Вода",
+   "en": "Water",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Beverages, water, tap, drinking"
+  },
+  {
+   "match": "grape leaves",
+   "key": "grape_leaves",
+   "uz": "Uzum bargi",
+   "ru": "Виноградные листья",
+   "en": "Grape leaves",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "vine leaves"
+    ]
+   },
+   "canonical": "Grape leaves, raw"
+  },
+  {
+   "match": "leavening agents, yeast",
+   "key": "yeast",
+   "uz": "Xamirturush",
+   "ru": "Дрожжи",
+   "en": "Yeast",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Leavening agents, yeast, baker's, active dry"
+  },
+  {
+   "match": "wheat, hard red winter",
+   "key": "wheat_grain",
+   "uz": "Bug‘doy (don)",
+   "ru": "Пшеница (зерно)",
+   "en": "Wheat grain",
+   "synonyms": {
+    "uz": [
+     "bug‘doy"
+    ],
+    "ru": [
+     "пшеница"
+    ],
+    "en": [
+     "wheat"
+    ]
+   },
+   "canonical": "Wheat, hard red winter"
+  },
+  {
+   "match": "salt, table",
+   "key": "salt",
+   "uz": "Tuz",
+   "ru": "Соль",
+   "en": "Salt",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Salt, table"
+  },
+  {
+   "match": "spices, cumin seed",
+   "key": "cumin",
+   "uz": "Zira",
+   "ru": "Зира (кумин)",
+   "en": "Cumin",
+   "synonyms": {
+    "uz": [],
+    "ru": [
+     "кумин"
+    ],
+    "en": []
+   },
+   "canonical": "Spices, cumin seed"
+  },
+  {
+   "match": "spices, coriander seed",
+   "key": "coriander_seed",
+   "uz": "Kashnich urug‘i",
+   "ru": "Кориандр (семена)",
+   "en": "Coriander seed",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Spices, coriander seed"
+  },
+  {
+   "match": "spices, pepper, black",
+   "key": "black_pepper",
+   "uz": "Qora murch",
+   "ru": "Чёрный перец",
+   "en": "Black pepper",
+   "synonyms": {
+    "uz": [
+     "murch"
+    ],
+    "ru": [
+     "перец"
+    ],
+    "en": [
+     "pepper"
+    ]
+   },
+   "canonical": "Spices, pepper, black"
+  },
+  {
+   "match": "spices, pepper, red or cayenne",
+   "key": "red_pepper",
+   "uz": "Qizil qalampir (kukun)",
+   "ru": "Красный перец",
+   "en": "Red pepper",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "cayenne"
+    ]
+   },
+   "canonical": "Spices, pepper, red or cayenne"
+  },
+  {
+   "match": "spices, paprika",
+   "key": "paprika",
+   "uz": "Paprika",
+   "ru": "Паприка",
+   "en": "Paprika",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Spices, paprika"
+  },
+  {
+   "match": "spices, turmeric",
+   "key": "turmeric",
+   "uz": "Zarchava",
+   "ru": "Куркума",
+   "en": "Turmeric",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Spices, turmeric, ground"
+  },
+  {
+   "match": "vinegar",
+   "key": "vinegar",
+   "uz": "Sirka",
+   "ru": "Уксус",
+   "en": "Vinegar",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Vinegar, distilled"
+  },
+  {
+   "match": "mayonnaise",
+   "key": "mayonnaise",
+   "uz": "Mayonez",
+   "ru": "Майонез",
+   "en": "Mayonnaise",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "mayo"
+    ]
+   },
+   "canonical": null
+  },
+  {
+   "match": "catsup",
+   "key": "ketchup",
+   "uz": "Ketchup",
+   "ru": "Кетчуп",
+   "en": "Ketchup",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": [
+     "catsup"
+    ]
+   },
+   "canonical": "Catsup"
+  },
+  {
+   "match": "tomato products, canned, paste",
+   "key": "tomato_paste",
+   "uz": "Tomat pastasi",
+   "ru": "Томатная паста",
+   "en": "Tomato paste",
+   "synonyms": {
+    "uz": [],
+    "ru": [],
+    "en": []
+   },
+   "canonical": "Tomato products, canned, paste, without salt added"
+  }
+ ]
+}
