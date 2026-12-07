@@ -141,8 +141,7 @@ CREATE TABLE food_items (
   CONSTRAINT ck_macro_sum CHECK (
     coalesce(protein_g,0) + coalesce(fat_g,0) + coalesce(carbohydrate_g,0) + coalesce(water_g,0) <= 105
   ),
-  CONSTRAINT ck_sat_le_fat CHECK (saturated_fat_g IS NULL OR fat_g IS NULL OR saturated_fat_g <= fat_g + 0.5),
-  CONSTRAINT ck_sugar_le_carb CHECK (sugar_g IS NULL OR carbohydrate_g IS NULL OR sugar_g <= carbohydrate_g + 0.5)
+  CONSTRAINT ck_sat_le_fat CHECK (saturated_fat_g IS NULL OR fat_g IS NULL OR saturated_fat_g <= fat_g + 0.5)
 );
 CREATE INDEX ix_food_items_category ON food_items(category_id) WHERE is_active;
 CREATE INDEX ix_food_items_brand ON food_items(brand_id) WHERE brand_id IS NOT NULL;
@@ -187,7 +186,7 @@ CREATE TABLE food_portions (
   amount          numeric(8,3) NOT NULL DEFAULT 1 CHECK (amount > 0),  -- "1" cup, "0.5" cup
   label_uz        text, label_ru text, label_en text,                  -- "1 o'rtacha dona (Ø 7.5 sm)"
   size            text,                                                -- small / medium / large
-  gram_weight     numeric(9,3) NOT NULL CHECK (gram_weight > 0 AND gram_weight <= 5000),
+  gram_weight     numeric(9,3) NOT NULL CHECK (gram_weight > 0 AND gram_weight <= 20000),
   source_id       uuid NOT NULL REFERENCES food_sources(id),
   source_record_id text,
   data_quality    data_quality NOT NULL,

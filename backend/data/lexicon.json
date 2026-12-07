@@ -250,7 +250,7 @@
      "raisin"
     ]
    },
-   "canonical": "Raisins, seedless"
+   "canonical": "Raisins, dark, seedless"
   },
   {
    "match": "melons, cantaloupe",
@@ -1019,7 +1019,7 @@
      "mutton"
     ]
    },
-   "canonical": "Lamb, domestic, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw"
+   "canonical": "Lamb, ground, raw"
   },
   {
    "match": "veal",
@@ -1045,7 +1045,7 @@
     "ru": [],
     "en": []
    },
-   "canonical": "Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder), separable lean and fat, raw"
+   "canonical": "Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder, and spareribs), separable lean and fat, raw"
   },
   {
    "match": "game meat, horse",
@@ -1867,7 +1867,7 @@
     "ru": [],
     "en": []
    },
-   "canonical": "Peas, split, mature seeds, raw"
+   "canonical": null
   },
   {
    "match": "nuts, walnuts",
@@ -2074,11 +2074,11 @@
    "canonical": "Lard"
   },
   {
-   "match": "fat, mutton tallow",
+   "match": "lamb, australian, imported, fresh, separable fat",
    "key": "lamb_tallow",
-   "uz": "Dumba yog‘i",
-   "ru": "Курдючный жир",
-   "en": "Mutton tallow",
+   "uz": "Qo‘y yog‘i (dumba)",
+   "ru": "Бараний жир (курдюк)",
+   "en": "Lamb fat",
    "synonyms": {
     "uz": [
      "dumba"
@@ -2086,9 +2086,11 @@
     "ru": [
      "курдюк"
     ],
-    "en": []
+    "en": [
+     "mutton fat"
+    ]
    },
-   "canonical": "Fat, mutton tallow"
+   "canonical": "Lamb, Australian, imported, fresh, separable fat, raw"
   },
   {
    "match": "beef, variety meats and by-products, liver",

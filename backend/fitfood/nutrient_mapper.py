@@ -122,13 +122,17 @@ def pick_usda_values(rows: list[dict]) -> dict[str, dict]:
                 continue
             amount = float(r["amount"])
             amount = convert(amount, r.get("unit") or n.unit, n.unit)
+            derivation = r.get("derivation")
+            if -1.0 <= amount < 0 and n.code == "carbohydrate_g":
+                # carbohydrate "by difference" can come out slightly negative for meats/fats
+                amount, derivation = 0.0, f"negative by-difference value {amount} set to 0"
             out[n.code] = {
                 "amount": round(amount, 4),
                 "source_nutrient_id": str(uid),
                 "data_points": _int(r.get("data_points")),
                 "min_value": _float(r.get("min")),
                 "max_value": _float(r.get("max")),
-                "derivation": r.get("derivation"),
+                "derivation": derivation,
             }
             break
     return out

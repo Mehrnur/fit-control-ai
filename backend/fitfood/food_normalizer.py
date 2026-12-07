@@ -147,6 +147,42 @@ _JUICE = re.compile(r"\bjuice\b", re.I)
 _SWEET_BAKED = re.compile(r"\b(cake|cookie|cookies|pie|pastry|pastries|doughnut|danish|brownie|muffin|cheesecake|croissant|wafer)s?\b", re.I)
 
 
+# FNDDS uses WWEIA categories: ordered keyword rules on the WWEIA description (first match wins)
+_WWEIA_RULES: list[tuple[str, str]] = [
+    (r"^baby|formula|human milk", "packaged_products"),
+    (r"pizza|burger|frankfurter sandwich|chicken fillet sandwich|nachos|burritos|french fries|chicken patties|sandwich", "fast_food"),
+    (r"mixed dishes|macaroni and cheese|fried rice|stir-fry|egg rolls|mexican|soups|vegetable dishes|turnovers|bean, pea, legume dishes", "international_foods"),
+    (r"juice|soft drinks|water|coffee|^tea|beer|wine|liquor|drinks|beverages|smoothies|milk shakes|plant-based milk", "drinks"),
+    (r"^milk|flavored milk|cheese|yogurt|cream", "dairy"),
+    (r"^eggs", "eggs"),
+    (r"shellfish", "seafood"),
+    (r"^fish", "fish"),
+    (r"chicken|turkey|poultry", "poultry"),
+    (r"beef|pork|lamb|liver|cold cuts|bacon|frankfurters|sausages", "meat"),
+    (r"beans, peas|soy and meat-alternative", "legumes"),
+    (r"nuts and seeds", "nuts"),
+    (r"yeast breads|rolls and buns|bagels|tortillas$", "bread"),
+    (r"cakes|cookies|doughnuts|candy|ice cream|pudding|gelatins|sugars and honey|jams|cereal bars|nutrition bars|biscuits, muffins|pancakes", "sweets"),
+    (r"rice|pasta|cereal|oatmeal|grits", "grains"),
+    (r"chips|popcorn|pretzels|crackers", "packaged_products"),
+    (r"butter and animal fats|margarine|vegetable oils|mayonnaise", "oils"),
+    (r"condiments|sauces|dips|pickles|sugar substitutes|protein and nutritional powders", "packaged_products"),
+    (r"apples|bananas|grapes|peaches|strawberries|berries|citrus fruits|melons|dried fruits|fruits|pears|pineapple|mango", "fruits"),
+    (r"tomatoes|carrots|vegetables|broccoli|spinach|lettuce|string beans|cabbage|onions|corn|potato|coleslaw", "vegetables"),
+]
+_WWEIA_COMPILED = [(re.compile(p, re.I), c) for p, c in _WWEIA_RULES]
+
+
+def map_wweia_category(wweia: str | None, description: str) -> str:
+    w = (wweia or "").strip()
+    for rx, cat in _WWEIA_COMPILED:
+        if rx.search(w):
+            if cat == "fish" and _SHELLFISH.search(description or ""):
+                return "seafood"
+            return cat
+    return "international_foods"
+
+
 def map_usda_category(usda_category: str | None, description: str) -> str:
     """Return our category code for a USDA SR Legacy / Foundation food."""
     cat = _USDA_CATEGORY_MAP.get((usda_category or "").strip().lower())

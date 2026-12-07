@@ -67,7 +67,8 @@ def _match_entry(description: str) -> dict | None:
     d = description.lower().strip()
     for f in lexicon()["foods"]:
         m = f["match"]
-        if d == m or d.startswith(m + ",") or d.startswith(m + " ("):
+        # multi-segment keys ("nuts, pistachio") may be followed by more words: "nuts, pistachio nuts, raw"
+        if d == m or d.startswith(m + ",") or d.startswith(m + " (") or ("," in m and d.startswith(m + " ")):
             return f
     return None
 

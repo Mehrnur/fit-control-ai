@@ -25,3 +25,12 @@ def test_category_refinement():
     assert map_usda_category("Finfish and Shellfish Products", "Fish, carp, raw") == "fish"
     assert map_usda_category("Fruits and Fruit Juices", "Orange juice, raw") == "drinks"
     assert map_usda_category(None, "Something") == "international_foods"
+
+
+def test_fndds_wweia_categories():
+    from fitfood.food_normalizer import map_wweia_category
+    assert map_wweia_category("Milk, whole", "Milk, whole") == "dairy"
+    assert map_wweia_category("Pizza", "Pizza, cheese") == "fast_food"
+    assert map_wweia_category("Fish", "Shrimp, fried") == "seafood"
+    assert map_wweia_category("Meat mixed dishes", "Beef stew") == "international_foods"
+    assert map_wweia_category("Yeast breads", "Bread, white") == "bread"

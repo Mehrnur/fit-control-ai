@@ -22,7 +22,8 @@ from .. import seed
 from ..config import US_CUP_ML, settings
 from ..db import connect, migrate
 from ..food_naming import dedupe_aliases, name_usda_food
-from ..food_normalizer import (detect_preparation_state, map_branded_category, map_usda_category)
+from ..food_normalizer import (detect_preparation_state, map_branded_category, map_usda_category,
+                               map_wweia_category)
 from ..nutrient_mapper import USDA_ID_TO_CODE, pick_usda_values
 from . import loader
 
@@ -114,6 +115,8 @@ def make_record(*, fdc_id: str, dataset: str, description: str, usda_category: s
     prep = detect_preparation_state(description)
     if dataset == "branded":
         category = map_branded_category((branded or {}).get("branded_food_category"))
+    elif dataset == "fndds":
+        category = map_wweia_category(usda_category, description)
     else:
         category = map_usda_category(usda_category, description)
     names = name_usda_food(description, prep)
@@ -176,7 +179,10 @@ def iter_csv_records(directory: Path, dataset: str, limit: int | None = None):
     if dataset == "fndds" and (d / "wweia_food_category.csv").exists():
         cats.update({r["wweia_food_category"]: r["wweia_food_category_description"]
                      for r in _read_csv(d / "wweia_food_category.csv")})
-    units = {r["id"]: r["unit_name"] for r in _read_csv(d / "nutrient.csv")}
+    nut_defs = list(_read_csv(d / "nutrient.csv"))
+    units = {r["id"]: r["unit_name"] for r in nut_defs}
+    # FNDDS food_nutrient.csv uses the legacy nutrient number (208, 203 …) instead of nutrient.id
+    nbr_to_id = {str(r.get("nutrient_nbr") or "").split(".")[0]: r["id"] for r in nut_defs if r.get("nutrient_nbr")}
     deriv = {}
     if (d / "food_nutrient_derivation.csv").exists():
         deriv = {r["id"]: r.get("description") for r in _read_csv(d / "food_nutrient_derivation.csv")}
@@ -184,9 +190,12 @@ def iter_csv_records(directory: Path, dataset: str, limit: int | None = None):
     wanted = {str(i) for i in USDA_ID_TO_CODE}
     nut: dict[str, list[dict]] = defaultdict(list)
     for r in _read_csv(d / "food_nutrient.csv"):
-        if r["fdc_id"] in foods and r["nutrient_id"] in wanted:
+        nid = r["nutrient_id"]
+        if nid not in units and nid in nbr_to_id:
+            nid = nbr_to_id[nid]
+        if r["fdc_id"] in foods and nid in wanted:
             nut[r["fdc_id"]].append({
-                "nutrient_id": r["nutrient_id"], "amount": r.get("amount"), "unit": units.get(r["nutrient_id"]),
+                "nutrient_id": nid, "amount": r.get("amount"), "unit": units.get(nid),
                 "data_points": r.get("data_points"), "min": r.get("min"), "max": r.get("max"),
                 "derivation": deriv.get(r.get("derivation_id") or ""),
             })

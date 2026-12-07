@@ -12,7 +12,7 @@ MASS_FIELDS_G = ("protein_g", "fat_g", "carbohydrate_g", "fiber_g", "sugar_g",
                  "saturated_fat_g", "trans_fat_g", "water_g")
 MG_FIELDS = ("sodium_mg", "potassium_mg", "calcium_mg", "iron_mg", "magnesium_mg", "cholesterol_mg")
 # Upper bounds per 100 g that real foods don't exceed (mg). Table salt sodium ≈ 38 760 mg/100 g.
-MG_LIMITS = {"sodium_mg": 40000, "potassium_mg": 15000, "calcium_mg": 30000, "iron_mg": 200,
+MG_LIMITS = {"sodium_mg": 40000, "potassium_mg": 20000, "calcium_mg": 30000, "iron_mg": 200,
              "magnesium_mg": 2000, "cholesterol_mg": 3500}
 
 
@@ -65,7 +65,8 @@ def validate_food(rec: dict) -> list[Issue]:
         err("sat_gt_fat", f"saturated fat {sat} > total fat {f}")
     sug = _v(rec, "sugar_g")
     if sug is not None and c is not None and sug > c + 0.5:
-        err("sugar_gt_carb", f"sugars {sug} > carbohydrate {c}")
+        # happens in official data (sugars analysed, carbohydrate "by difference") → review, don't drop
+        warn("sugar_gt_carb", f"sugars {sug} > carbohydrate {c}")
     fib = _v(rec, "fiber_g")
     if fib is not None and c is not None and fib > c + 0.5 and c > 0:
         # US carbohydrate-by-difference includes fibre
@@ -102,8 +103,8 @@ def validate_portion(portion: dict, food: dict | None = None) -> list[Issue]:
     amount = float(portion.get("amount") or 1)
     per_one = g / amount
     unit = portion.get("unit")
-    limits = {"tsp": (0.5, 25), "tbsp": (1, 60), "cup": (5, 600), "piyola": (5, 700),
-              "kosa": (10, 1200), "slice": (1, 400), "piece": (0.1, 3000), "serving": (1, 2000),
+    limits = {"tsp": (0.1, 25), "tbsp": (0.2, 60), "cup": (1, 600), "piyola": (1, 700),
+              "kosa": (2, 1200), "slice": (1, 700), "piece": (0.1, 20000), "serving": (0.1, 20000),
               "g": (0.99, 1.01), "ml": (0.3, 2.5)}
     lo, hi = limits.get(unit, (0.1, 5000))
     if not (lo <= per_one <= hi):

@@ -31,7 +31,7 @@ def test_raw_cooked_confusion():
 
 def test_nutrient_consistency():
     assert has_errors(validate_food({**OK, "saturated_fat_g": 5}))
-    assert has_errors(validate_food({**OK, "sugar_g": 20}))
+    assert any(i.code == "sugar_gt_carb" for i in validate_food({**OK, "sugar_g": 20}))
 
 
 def test_portions():

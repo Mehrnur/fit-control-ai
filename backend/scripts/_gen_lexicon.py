@@ -11,7 +11,7 @@ plums|plum|Olxo‘ri|Слива|Plum|;сливы;plums|Plums, raw
 cherries, sweet|cherry_sweet|Gilos|Черешня|Sweet cherry|;;cherries|Cherries, sweet, raw
 cherries, sour|cherry_sour|Olcha|Вишня|Sour cherry|;;sour cherries|Cherries, sour, red, raw
 grapes|grape|Uzum|Виноград|Grapes|;;grape|Grapes, red or green
-raisins|raisin|Mayiz|Изюм|Raisins|;кишмиш;raisin|Raisins, seedless
+raisins|raisin|Mayiz|Изюм|Raisins|;кишмиш;raisin|Raisins, dark, seedless
 melons, cantaloupe|melon_cantaloupe|Qovun (kantalupa)|Дыня (канталупа)|Cantaloupe melon|qovun;дыня;melon|Melons, cantaloupe, raw
 melons, honeydew|melon_honeydew|Qovun|Дыня|Honeydew melon|;дыня;melon|Melons, honeydew, raw
 watermelon|watermelon|Tarvuz|Арбуз|Watermelon|;;|Watermelon, raw
@@ -59,9 +59,9 @@ mushrooms|mushroom|Qo‘ziqorin|Грибы|Mushrooms|;шампиньоны;mushr
 corn, sweet|corn_sweet|Makkajo‘xori|Кукуруза|Sweet corn|;;corn|Corn, sweet, yellow, raw
 peas, green|peas_green|Ko‘k no‘xat|Зелёный горошек|Green peas|;горошек;peas|Peas, green, raw
 beef|beef|Mol go‘shti|Говядина|Beef|;;|Beef, ground, 80% lean meat / 20% fat, raw
-lamb|lamb|Qo‘y go‘shti|Баранина|Lamb|;;mutton|Lamb, domestic, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4" fat, choice, raw
+lamb|lamb|Qo‘y go‘shti|Баранина|Lamb|;;mutton|Lamb, ground, raw
 veal|veal|Buzoq go‘shti|Телятина|Veal|;;|Veal, composite of trimmed retail cuts, separable lean and fat, raw
-pork|pork|Cho‘chqa go‘shti|Свинина|Pork|;;|Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder), separable lean and fat, raw
+pork|pork|Cho‘chqa go‘shti|Свинина|Pork|;;|Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder, and spareribs), separable lean and fat, raw
 game meat, horse|horse|Ot go‘shti|Конина|Horse meat|qazi;;|Game meat, horse, raw
 chicken|chicken|Tovuq go‘shti|Курица|Chicken|tovuq;курятина;|Chicken, broilers or fryers, meat and skin, raw
 turkey|turkey|Kurka go‘shti|Индейка|Turkey|;;|Turkey, whole, meat and skin, raw
@@ -114,7 +114,7 @@ mung beans|mung_bean|Mosh|Маш|Mung beans|;;mung|Mung beans, mature seeds, raw
 lentils|lentil|Yasmiq|Чечевица|Lentils|;;|Lentils, raw
 beans, kidney|kidney_bean|Loviya|Фасоль|Kidney beans|;;beans|Beans, kidney, all types, mature seeds, raw
 soybeans|soybean|Soya|Соя|Soybeans|;;|Soybeans, mature seeds, raw
-peas, split|peas_split|Quruq no‘xat|Горох|Split peas|;;|Peas, split, mature seeds, raw
+peas, split|peas_split|Quruq no‘xat|Горох|Split peas|;;|
 nuts, walnuts|walnut|Yong‘oq|Грецкий орех|Walnut|;орех;walnuts|Nuts, walnuts, english
 nuts, almonds|almond|Bodom|Миндаль|Almonds|;;almond|Nuts, almonds
 nuts, pistachio|pistachio|Pista|Фисташки|Pistachio|;фисташка;pistachios|Nuts, pistachio nuts, raw
@@ -129,7 +129,7 @@ oil, sunflower|oil_sunflower|Kungaboqar yog‘i|Подсолнечное мас�
 oil, olive|oil_olive|Zaytun yog‘i|Оливковое масло|Olive oil|;;|Oil, olive, salad or cooking
 oil, corn|oil_corn|Makkajo‘xori yog‘i|Кукурузное масло|Corn oil|;;|Oil, corn, industrial and retail, all purpose salad or cooking
 lard|lard|Cho‘chqa yog‘i|Свиной жир (лярд)|Lard|;сало;|Lard
-fat, mutton tallow|lamb_tallow|Dumba yog‘i|Курдючный жир|Mutton tallow|dumba;курдюк;|Fat, mutton tallow
+lamb, australian, imported, fresh, separable fat|lamb_tallow|Qo‘y yog‘i (dumba)|Бараний жир (курдюк)|Lamb fat|dumba;курдюк;mutton fat|Lamb, Australian, imported, fresh, separable fat, raw
 beef, variety meats and by-products, liver|beef_liver|Mol jigari|Говяжья печень|Beef liver|jigar;печень;liver|Beef, variety meats and by-products, liver, raw
 sugars, granulated|sugar|Shakar|Сахар|Sugar|;;|Sugars, granulated
 honey|honey|Asal|Мёд|Honey|;мед;|Honey

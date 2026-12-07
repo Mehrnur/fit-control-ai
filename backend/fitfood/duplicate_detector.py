@@ -37,10 +37,10 @@ def nutrients_agree(a: dict, b: dict) -> bool:
              if a.get(k) is not None and b.get(k) is not None]
     if len(known) < 2:
         return False
-    return (_close(a.get("calories_kcal"), b.get("calories_kcal"), 0.05, 5)
-            and _close(a.get("protein_g"), b.get("protein_g"), 0.08, 1.0)
-            and _close(a.get("fat_g"), b.get("fat_g"), 0.08, 1.0)
-            and _close(a.get("carbohydrate_g"), b.get("carbohydrate_g"), 0.08, 1.5))
+    return (_close(a.get("calories_kcal"), b.get("calories_kcal"), 0.03, 3)
+            and _close(a.get("protein_g"), b.get("protein_g"), 0.05, 0.5)
+            and _close(a.get("fat_g"), b.get("fat_g"), 0.05, 0.5)
+            and _close(a.get("carbohydrate_g"), b.get("carbohydrate_g"), 0.05, 1.0))
 
 
 def _master(a: dict, b: dict) -> tuple[dict, dict]:
@@ -77,7 +77,7 @@ def find_duplicates(items: list[dict], name_threshold: float = 92.0) -> list[Dup
                     continue  # within one source, distinct ids are distinct foods
                 if str(a["id"]) in seen or str(b["id"]) in seen:
                     continue
-                score = fuzz.token_set_ratio(normalize(a.get("name_en")), normalize(b.get("name_en")))
+                score = fuzz.token_sort_ratio(normalize(a.get("name_en")), normalize(b.get("name_en")))
                 if score >= name_threshold and nutrients_agree(a, b):
                     m, d = _master(a, b)
                     pairs.append(DuplicatePair(str(m["id"]), str(d["id"]), "cross_source_match", score))
@@ -86,7 +86,8 @@ def find_duplicates(items: list[dict], name_threshold: float = 92.0) -> list[Dup
 
 
 def run(conn) -> list[DuplicatePair]:
-    """Detect duplicates in the DB and mark them (idempotent)."""
+    """Detect duplicates in the DB and mark them (re-computed from scratch each run)."""
+    conn.execute("UPDATE food_items SET duplicate_of_id = NULL WHERE duplicate_of_id IS NOT NULL")
     rows = conn.execute(
         """SELECT id, name_en, base_food_key, preparation_state, barcode, source_id::text,
                   data_quality::text, popularity, calories_kcal, protein_g, fat_g, carbohydrate_g
