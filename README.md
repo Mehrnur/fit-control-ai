@@ -102,6 +102,19 @@ Ingredient vazni — ingredient yozuvining holatida (odatda xom). Tayyor taom va
 (tarozida tortilgani eng aniq; `yield_factor` bilan berilsa natija **taxminiy** belgilanadi).
 `retention_factor` — taomda qolgan ulush (masalan qovurishdan qolgan yog‘ 0.6).
 
+## Serverga joylash (backend)
+
+`backend/Dockerfile` tayyor, `/health` tekshiruvi bor. Baza — Supabase Postgres.
+
+```bash
+cd backend
+docker compose up --build            # lokal: Postgres 16 + API (http://localhost:8000/docs)
+```
+
+Hosting uchun (Render, Fly.io, Railway, Cloud Run — Dockerfile hammasida ishlaydi):
+`backend/render.yaml` — Render Blueprint. Kalitlar (DATABASE_URL, SUPABASE_URL, OPENAI_API_KEY)
+platformaning sozlamalariga kiritiladi, kodga yoki rasmga emas.
+
 ## Mobile (Flutter)
 
 ```bash
@@ -122,7 +135,7 @@ cd mobile && flutter test
 
 ## Muhim eslatmalar
 
-* `backend/data/uzbek_recipes.json` dagi 20 taom / 29 variant — **qoralama nisbatlar**: nutrientlar rasmiy
+* `backend/data/uzbek_recipes.json` dagi 26 taom / 37 variant — **qoralama nisbatlar**: nutrientlar rasmiy
   ingredient ma’lumotidan hisoblanadi, lekin ingredient grammlari va tayyor vazn mahalliy tortish bilan
   tasdiqlanishi kerak. Shuning uchun ular C sifat va "taxminiy" belgisi bilan saqlanadi.
 * `piyola` (250 ml) va `kosa` (500 ml) grammlari USDA cup vaznidan hisoblanadi, taxminiy (C).
