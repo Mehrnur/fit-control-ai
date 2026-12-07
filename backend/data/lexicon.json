@@ -2,11 +2,11 @@
  "prep_states": {
   "raw": {
    "uz": "xom",
-   "ru": "сырой"
+   "ru": "в сыром виде"
   },
   "boiled": {
    "uz": "qaynatilgan",
-   "ru": "варёный"
+   "ru": "в варёном виде"
   },
   "steamed": {
    "uz": "bug‘da pishirilgan",
@@ -14,19 +14,19 @@
   },
   "baked": {
    "uz": "pechda pishirilgan",
-   "ru": "запечённый"
+   "ru": "в запечённом виде"
   },
   "roasted": {
    "uz": "qovurilgan (pechda)",
-   "ru": "жареный в духовке"
+   "ru": "в жареном виде (духовка)"
   },
   "fried": {
    "uz": "yog‘da qovurilgan",
-   "ru": "жареный"
+   "ru": "в жареном виде"
   },
   "deep_fried": {
    "uz": "ko‘p yog‘da qovurilgan",
-   "ru": "жареный во фритюре"
+   "ru": "во фритюре"
   },
   "grilled": {
    "uz": "grilda pishirilgan",
@@ -38,19 +38,19 @@
   },
   "stewed": {
    "uz": "dimlangan",
-   "ru": "тушёный"
+   "ru": "в тушёном виде"
   },
   "braised": {
    "uz": "dimlangan",
-   "ru": "тушёный"
+   "ru": "в тушёном виде"
   },
   "poached": {
    "uz": "suvda pishirilgan",
-   "ru": "припущенный"
+   "ru": "в припущенном виде"
   },
   "scrambled": {
    "uz": "quymoq (skrembl)",
-   "ru": "яичница-болтунья"
+   "ru": "болтунья"
   },
   "microwaved": {
    "uz": "mikroto‘lqinda pishirilgan",
@@ -58,27 +58,27 @@
   },
   "dried": {
    "uz": "quritilgan",
-   "ru": "сушёный"
+   "ru": "в сушёном виде"
   },
   "canned": {
    "uz": "konservalangan",
-   "ru": "консервированный"
+   "ru": "консервы"
   },
   "frozen": {
    "uz": "muzlatilgan",
-   "ru": "замороженный"
+   "ru": "в замороженном виде"
   },
   "smoked": {
    "uz": "dudlangan",
-   "ru": "копчёный"
+   "ru": "в копчёном виде"
   },
   "cooked": {
    "uz": "pishirilgan",
-   "ru": "приготовленный"
+   "ru": "в приготовленном виде"
   },
   "prepared": {
    "uz": "tayyorlangan",
-   "ru": "готовый"
+   "ru": "в готовом виде"
   }
  },
  "foods": [

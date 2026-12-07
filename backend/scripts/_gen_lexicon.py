@@ -170,14 +170,14 @@ for line in ROWS.strip().splitlines():
                   "synonyms": {"uz": sp(su), "ru": sp(sr), "en": sp(se)},
                   "canonical": canonical or None})
 prep = {
- "raw": ["xom", "сырой"], "boiled": ["qaynatilgan", "варёный"], "steamed": ["bug‘da pishirilgan", "на пару"],
- "baked": ["pechda pishirilgan", "запечённый"], "roasted": ["qovurilgan (pechda)", "жареный в духовке"],
- "fried": ["yog‘da qovurilgan", "жареный"], "deep_fried": ["ko‘p yog‘da qovurilgan", "жареный во фритюре"],
+ "raw": ["xom", "в сыром виде"], "boiled": ["qaynatilgan", "в варёном виде"], "steamed": ["bug‘da pishirilgan", "на пару"],
+ "baked": ["pechda pishirilgan", "в запечённом виде"], "roasted": ["qovurilgan (pechda)", "в жареном виде (духовка)"],
+ "fried": ["yog‘da qovurilgan", "в жареном виде"], "deep_fried": ["ko‘p yog‘da qovurilgan", "во фритюре"],
  "grilled": ["grilda pishirilgan", "на гриле"], "broiled": ["grilda pishirilgan", "на гриле"],
- "stewed": ["dimlangan", "тушёный"], "braised": ["dimlangan", "тушёный"], "poached": ["suvda pishirilgan", "припущенный"],
- "scrambled": ["quymoq (skrembl)", "яичница-болтунья"], "microwaved": ["mikroto‘lqinda pishirilgan", "в микроволновке"],
- "dried": ["quritilgan", "сушёный"], "canned": ["konservalangan", "консервированный"], "frozen": ["muzlatilgan", "замороженный"],
- "smoked": ["dudlangan", "копчёный"], "cooked": ["pishirilgan", "приготовленный"], "prepared": ["tayyorlangan", "готовый"],
+ "stewed": ["dimlangan", "в тушёном виде"], "braised": ["dimlangan", "в тушёном виде"], "poached": ["suvda pishirilgan", "в припущенном виде"],
+ "scrambled": ["quymoq (skrembl)", "болтунья"], "microwaved": ["mikroto‘lqinda pishirilgan", "в микроволновке"],
+ "dried": ["quritilgan", "в сушёном виде"], "canned": ["konservalangan", "консервы"], "frozen": ["muzlatilgan", "в замороженном виде"],
+ "smoked": ["dudlangan", "в копчёном виде"], "cooked": ["pishirilgan", "в приготовленном виде"], "prepared": ["tayyorlangan", "в готовом виде"],
 }
 json.dump({"prep_states": {k: {"uz": v[0], "ru": v[1]} for k, v in prep.items()}, "foods": foods},
           open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)

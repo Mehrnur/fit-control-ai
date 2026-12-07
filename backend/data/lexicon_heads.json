@@ -1,0 +1,602 @@
+{
+ "babyfood": {
+  "uz": "Bolalar ovqati",
+  "ru": "Детское питание"
+ },
+ "baby toddler cereal": {
+  "uz": "Bolalar bo‘tqasi",
+  "ru": "Детская каша"
+ },
+ "infant formula": {
+  "uz": "Bolalar suti aralashmasi",
+  "ru": "Детская смесь"
+ },
+ "beverages": {
+  "uz": "Ichimlik",
+  "ru": "Напиток"
+ },
+ "alcoholic beverage": {
+  "uz": "Spirtli ichimlik",
+  "ru": "Алкогольный напиток"
+ },
+ "soft drink": {
+  "uz": "Gazli ichimlik",
+  "ru": "Газированный напиток"
+ },
+ "fruit flavored drink": {
+  "uz": "Mevali ichimlik",
+  "ru": "Фруктовый напиток"
+ },
+ "nutritional drink or shake": {
+  "uz": "Oziqaviy kokteyl",
+  "ru": "Питательный коктейль"
+ },
+ "hot chocolate / cocoa": {
+  "uz": "Kakao",
+  "ru": "Какао"
+ },
+ "chocolate milk": {
+  "uz": "Shokoladli sut",
+  "ru": "Шоколадное молоко"
+ },
+ "coffee": {
+  "uz": "Qahva",
+  "ru": "Кофе"
+ },
+ "coffee creamer": {
+  "uz": "Qahva uchun qaymoq",
+  "ru": "Сливки для кофе"
+ },
+ "frozen coffee drink": {
+  "uz": "Muzli qahva",
+  "ru": "Холодный кофе"
+ },
+ "frozen mocha coffee drink": {
+  "uz": "Muzli mokko",
+  "ru": "Холодный мокко"
+ },
+ "tea": {
+  "uz": "Choy",
+  "ru": "Чай"
+ },
+ "water": {
+  "uz": "Suv",
+  "ru": "Вода"
+ },
+ "orange juice": {
+  "uz": "Apelsin sharbati",
+  "ru": "Апельсиновый сок"
+ },
+ "grapefruit juice": {
+  "uz": "Greypfrut sharbati",
+  "ru": "Грейпфрутовый сок"
+ },
+ "soup": {
+  "uz": "Sho‘rva",
+  "ru": "Суп"
+ },
+ "stew": {
+  "uz": "Dimlama (stew)",
+  "ru": "Рагу"
+ },
+ "sauce": {
+  "uz": "Sous",
+  "ru": "Соус"
+ },
+ "gravy": {
+  "uz": "Sous (gravy)",
+  "ru": "Подлива"
+ },
+ "salad dressing": {
+  "uz": "Salat sousi",
+  "ru": "Заправка для салата"
+ },
+ "fish": {
+  "uz": "Baliq",
+  "ru": "Рыба"
+ },
+ "mollusks": {
+  "uz": "Mollyuskalar",
+  "ru": "Моллюски"
+ },
+ "crustaceans": {
+  "uz": "Qisqichbaqasimonlar",
+  "ru": "Ракообразные"
+ },
+ "seaweed": {
+  "uz": "Dengiz o‘ti",
+  "ru": "Морские водоросли"
+ },
+ "bread": {
+  "uz": "Non",
+  "ru": "Хлеб"
+ },
+ "roll": {
+  "uz": "Bulochka",
+  "ru": "Булочка"
+ },
+ "rolls": {
+  "uz": "Bulochka",
+  "ru": "Булочки"
+ },
+ "bagel": {
+  "uz": "Baygl",
+  "ru": "Бублик (бейгл)"
+ },
+ "bagels": {
+  "uz": "Baygl",
+  "ru": "Бублик (бейгл)"
+ },
+ "muffin": {
+  "uz": "Keks (maffin)",
+  "ru": "Маффин"
+ },
+ "muffins": {
+  "uz": "Keks (maffin)",
+  "ru": "Маффины"
+ },
+ "pancakes": {
+  "uz": "Quymoq",
+  "ru": "Блины (панкейки)"
+ },
+ "waffle": {
+  "uz": "Vafli",
+  "ru": "Вафли"
+ },
+ "pastry": {
+  "uz": "Pishiriq",
+  "ru": "Выпечка"
+ },
+ "doughnut": {
+  "uz": "Ponchik",
+  "ru": "Пончик"
+ },
+ "pie": {
+  "uz": "Pirog",
+  "ru": "Пирог"
+ },
+ "pie crust": {
+  "uz": "Pirog xamiri",
+  "ru": "Тесто для пирога"
+ },
+ "cake": {
+  "uz": "Tort",
+  "ru": "Торт"
+ },
+ "cake or cupcake": {
+  "uz": "Tort / keks",
+  "ru": "Торт / кекс"
+ },
+ "cookie": {
+  "uz": "Pechenye",
+  "ru": "Печенье"
+ },
+ "cookies": {
+  "uz": "Pechenye",
+  "ru": "Печенье"
+ },
+ "archway home style cookies": {
+  "uz": "Pechenye (Archway)",
+  "ru": "Печенье (Archway)"
+ },
+ "crackers": {
+  "uz": "Kreker",
+  "ru": "Крекер"
+ },
+ "pretzels": {
+  "uz": "Pretsel",
+  "ru": "Крендельки"
+ },
+ "snacks": {
+  "uz": "Gazak",
+  "ru": "Снеки"
+ },
+ "popcorn": {
+  "uz": "Popkorn",
+  "ru": "Попкорн"
+ },
+ "potato chips": {
+  "uz": "Kartoshka chipsi",
+  "ru": "Картофельные чипсы"
+ },
+ "tortilla chips": {
+  "uz": "Tortilya chipsi",
+  "ru": "Тортилья-чипсы"
+ },
+ "candies": {
+  "uz": "Konfet",
+  "ru": "Конфеты"
+ },
+ "candy": {
+  "uz": "Konfet",
+  "ru": "Конфеты"
+ },
+ "chocolate candy": {
+  "uz": "Shokoladli konfet",
+  "ru": "Шоколадные конфеты"
+ },
+ "frostings": {
+  "uz": "Krem (glazur)",
+  "ru": "Глазурь"
+ },
+ "syrups": {
+  "uz": "Sirop",
+  "ru": "Сироп"
+ },
+ "puddings": {
+  "uz": "Puding",
+  "ru": "Пудинг"
+ },
+ "pudding": {
+  "uz": "Puding",
+  "ru": "Пудинг"
+ },
+ "ice cream": {
+  "uz": "Muzqaymoq",
+  "ru": "Мороженое"
+ },
+ "ice cream cone": {
+  "uz": "Muzqaymoq (vafli)",
+  "ru": "Мороженое в рожке"
+ },
+ "frozen novelties": {
+  "uz": "Muzlatilgan shirinlik",
+  "ru": "Замороженный десерт"
+ },
+ "formulated bar": {
+  "uz": "Batonchik",
+  "ru": "Батончик"
+ },
+ "cereal or granola bar": {
+  "uz": "Granola batonchigi",
+  "ru": "Батончик гранола"
+ },
+ "cereals ready-to-eat": {
+  "uz": "Tayyor nonushta donlari",
+  "ru": "Готовые завтраки"
+ },
+ "cereals": {
+  "uz": "Bo‘tqa / don",
+  "ru": "Каша / хлопья"
+ },
+ "cereal": {
+  "uz": "Bo‘tqa / don",
+  "ru": "Каша / хлопья"
+ },
+ "oatmeal": {
+  "uz": "Suli bo‘tqasi",
+  "ru": "Овсяная каша"
+ },
+ "cornmeal": {
+  "uz": "Makkajo‘xori uni",
+  "ru": "Кукурузная мука"
+ },
+ "flour": {
+  "uz": "Un",
+  "ru": "Мука"
+ },
+ "rice": {
+  "uz": "Guruch",
+  "ru": "Рис"
+ },
+ "noodles": {
+  "uz": "Ugra",
+  "ru": "Лапша"
+ },
+ "pasta with tomato-based sauce": {
+  "uz": "Makaron (tomat sousida)",
+  "ru": "Паста с томатным соусом"
+ },
+ "pasta with cream sauce": {
+  "uz": "Makaron (qaymoqli sousda)",
+  "ru": "Паста со сливочным соусом"
+ },
+ "ravioli": {
+  "uz": "Ravioli",
+  "ru": "Равиоли"
+ },
+ "tortellini": {
+  "uz": "Tortellini",
+  "ru": "Тортеллини"
+ },
+ "pizza": {
+  "uz": "Pitsa",
+  "ru": "Пицца"
+ },
+ "burrito": {
+  "uz": "Burrito",
+  "ru": "Буррито"
+ },
+ "taco": {
+  "uz": "Tako",
+  "ru": "Тако"
+ },
+ "hot dog sandwich": {
+  "uz": "Xot-dog",
+  "ru": "Хот-дог"
+ },
+ "frankfurter": {
+  "uz": "Sosiska",
+  "ru": "Сосиска"
+ },
+ "hamburger": {
+  "uz": "Gamburger",
+  "ru": "Гамбургер"
+ },
+ "cheeseburger": {
+  "uz": "Chizburger",
+  "ru": "Чизбургер"
+ },
+ "chicken fillet sandwich": {
+  "uz": "Tovuqli sendvich",
+  "ru": "Сэндвич с курицей"
+ },
+ "fast foods": {
+  "uz": "Fast food",
+  "ru": "Фастфуд"
+ },
+ "fast food": {
+  "uz": "Fast food",
+  "ru": "Фастфуд"
+ },
+ "restaurant": {
+  "uz": "Restoran taomi",
+  "ru": "Ресторанное блюдо"
+ },
+ "school lunch": {
+  "uz": "Maktab tushligi",
+  "ru": "Школьный обед"
+ },
+ "mcdonald's": {
+  "uz": "McDonald's",
+  "ru": "McDonald's"
+ },
+ "kfc": {
+  "uz": "KFC",
+  "ru": "KFC"
+ },
+ "burger king": {
+  "uz": "Burger King",
+  "ru": "Burger King"
+ },
+ "popeyes": {
+  "uz": "Popeyes",
+  "ru": "Popeyes"
+ },
+ "wendy's": {
+  "uz": "Wendy's",
+  "ru": "Wendy's"
+ },
+ "subway": {
+  "uz": "Subway",
+  "ru": "Subway"
+ },
+ "taco bell": {
+  "uz": "Taco Bell",
+  "ru": "Taco Bell"
+ },
+ "denny's": {
+  "uz": "Denny's",
+  "ru": "Denny's"
+ },
+ "applebee's": {
+  "uz": "Applebee's",
+  "ru": "Applebee's"
+ },
+ "cracker barrel": {
+  "uz": "Cracker Barrel",
+  "ru": "Cracker Barrel"
+ },
+ "cheese": {
+  "uz": "Pishloq",
+  "ru": "Сыр"
+ },
+ "egg omelet or scrambled egg": {
+  "uz": "Omlet / quymoq tuxum",
+  "ru": "Омлет / яичница"
+ },
+ "egg substitute": {
+  "uz": "Tuxum o‘rnini bosuvchi",
+  "ru": "Заменитель яиц"
+ },
+ "beans": {
+  "uz": "Loviya",
+  "ru": "Фасоль"
+ },
+ "lima beans": {
+  "uz": "Lima loviyasi",
+  "ru": "Фасоль лима"
+ },
+ "green beans": {
+  "uz": "Ko‘k loviya",
+  "ru": "Стручковая фасоль"
+ },
+ "cowpeas": {
+  "uz": "Moshloviya (cowpea)",
+  "ru": "Вигна"
+ },
+ "green peas": {
+  "uz": "Ko‘k no‘xat",
+  "ru": "Зелёный горошек"
+ },
+ "peas and carrots": {
+  "uz": "No‘xat va sabzi",
+  "ru": "Горошек с морковью"
+ },
+ "tofu": {
+  "uz": "Tofu",
+  "ru": "Тофу"
+ },
+ "nuts": {
+  "uz": "Yong‘oq",
+  "ru": "Орехи"
+ },
+ "seeds": {
+  "uz": "Urug‘",
+  "ru": "Семена"
+ },
+ "peanut butter": {
+  "uz": "Yeryong‘oq pastasi",
+  "ru": "Арахисовая паста"
+ },
+ "oil": {
+  "uz": "Yog‘ (o‘simlik)",
+  "ru": "Масло растительное"
+ },
+ "margarine": {
+  "uz": "Margarin",
+  "ru": "Маргарин"
+ },
+ "margarine-like": {
+  "uz": "Margarinsimon yog‘",
+  "ru": "Спред"
+ },
+ "shortening": {
+  "uz": "Qandolat yog‘i",
+  "ru": "Кулинарный жир"
+ },
+ "spices": {
+  "uz": "Ziravor",
+  "ru": "Специи"
+ },
+ "pickles": {
+  "uz": "Tuzlangan bodring",
+  "ru": "Солёные огурцы"
+ },
+ "potato": {
+  "uz": "Kartoshka",
+  "ru": "Картофель"
+ },
+ "potato salad": {
+  "uz": "Kartoshka salati",
+  "ru": "Картофельный салат"
+ },
+ "potato salad with egg": {
+  "uz": "Tuxumli kartoshka salati",
+  "ru": "Картофельный салат с яйцом"
+ },
+ "squash": {
+  "uz": "Qovoq",
+  "ru": "Тыква"
+ },
+ "summer squash": {
+  "uz": "Kabachok",
+  "ru": "Кабачок"
+ },
+ "peppers": {
+  "uz": "Qalampir",
+  "ru": "Перец"
+ },
+ "corn": {
+  "uz": "Makkajo‘xori",
+  "ru": "Кукуруза"
+ },
+ "asparagus": {
+  "uz": "Sparja",
+  "ru": "Спаржа"
+ },
+ "collards": {
+  "uz": "Kollard karami",
+  "ru": "Листовая капуста (коллард)"
+ },
+ "kale": {
+  "uz": "Karam bargi (keyl)",
+  "ru": "Кейл"
+ },
+ "turnip greens": {
+  "uz": "Sholg‘om bargi",
+  "ru": "Ботва репы"
+ },
+ "mustard greens": {
+  "uz": "Xantal bargi",
+  "ru": "Листья горчицы"
+ },
+ "brussels sprouts": {
+  "uz": "Bryussel karami",
+  "ru": "Брюссельская капуста"
+ },
+ "okra": {
+  "uz": "Bamiya",
+  "ru": "Бамия"
+ },
+ "mushroom": {
+  "uz": "Qo‘ziqorin",
+  "ru": "Гриб"
+ },
+ "classic mixed vegetables": {
+  "uz": "Aralash sabzavotlar",
+  "ru": "Овощная смесь"
+ },
+ "fruit salad": {
+  "uz": "Meva salati",
+  "ru": "Фруктовый салат"
+ },
+ "fruit cocktail": {
+  "uz": "Meva kokteyli",
+  "ru": "Фруктовый коктейль"
+ },
+ "grapefruit": {
+  "uz": "Greypfrut",
+  "ru": "Грейпфрут"
+ },
+ "game meat": {
+  "uz": "Yovvoyi hayvon go‘shti",
+  "ru": "Дичь"
+ },
+ "ostrich": {
+  "uz": "Tuyaqush go‘shti",
+  "ru": "Мясо страуса"
+ },
+ "emu": {
+  "uz": "Emu go‘shti",
+  "ru": "Мясо эму"
+ },
+ "sausage": {
+  "uz": "Kolbasa",
+  "ru": "Колбаса"
+ },
+ "salami": {
+  "uz": "Salyami",
+  "ru": "Салями"
+ },
+ "bologna": {
+  "uz": "Varyonaya kolbasa",
+  "ru": "Варёная колбаса"
+ },
+ "ham": {
+  "uz": "Vetchina",
+  "ru": "Ветчина"
+ },
+ "bacon": {
+  "uz": "Bekon",
+  "ru": "Бекон"
+ },
+ "chicken or turkey": {
+  "uz": "Tovuq yoki kurka",
+  "ru": "Курица или индейка"
+ },
+ "chicken breast": {
+  "uz": "Tovuq to‘shi",
+  "ru": "Куриная грудка"
+ },
+ "chicken thigh": {
+  "uz": "Tovuq soni",
+  "ru": "Куриное бедро"
+ },
+ "chicken drumstick": {
+  "uz": "Tovuq boldiri",
+  "ru": "Куриная голень"
+ },
+ "chicken leg": {
+  "uz": "Tovuq oyog‘i",
+  "ru": "Куриная ножка"
+ },
+ "chicken wing": {
+  "uz": "Tovuq qanoti",
+  "ru": "Куриное крыло"
+ },
+ "nutritional powder mix": {
+  "uz": "Oziqaviy kukun",
+  "ru": "Питательная смесь"
+ }
+}

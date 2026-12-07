@@ -94,9 +94,7 @@ def name_usda_food(description: str, prep_state: str) -> NameResult:
     entry = _match_entry(description)
     english_short = description
     if entry is None:
-        res = NameResult(None, None, None, english_short, "missing")
-        res.aliases.append((description, "en", True, 1.0))
-        return res
+        return _name_by_head(description, prep_state)
 
     prep = lexicon()["prep_states"].get(prep_state)
     canonical = bool(entry.get("canonical")) and description.lower().startswith(entry["canonical"].lower())
@@ -125,6 +123,36 @@ def name_usda_food(description: str, prep_state: str) -> NameResult:
     for lang, syns in entry.get("synonyms", {}).items():
         for s in syns:
             res.aliases.append((s, lang, False, w * 0.9))
+    return res
+
+
+@lru_cache(maxsize=1)
+def heads() -> dict:
+    p = DATA_DIR / "lexicon_heads.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def _name_by_head(description: str, prep_state: str) -> NameResult:
+    """Fallback: translate only the first segment ("Fish", "Soup") and keep the rest in English."""
+    parts = split_usda_description(description)
+    head = heads().get(parts[0].lower()) if parts else None
+    if head is None:
+        res = NameResult(None, None, None, description, "missing")
+        res.aliases.append((description, "en", True, 1.0))
+        return res
+    prep = lexicon()["prep_states"].get(prep_state)
+    rest = [p for p in parts[1:] if p.lower() not in _PREP_WORDS and not p.lower().startswith("cooked")]
+    mod_uz, mod_ru, untranslated = _translate_mods(rest)
+
+    def compose(base, prep_word, mods):
+        s = base + (f", {prep_word}" if prep_word else "") + ("".join(f", {m}" for m in mods))
+        return s + (f" ({', '.join(untranslated)})" if untranslated else "")
+
+    name_uz = compose(head["uz"], prep["uz"] if prep else None, mod_uz)
+    name_ru = compose(head["ru"], prep["ru"] if prep else None, mod_ru)
+    res = NameResult(None, name_uz, name_ru, description, "auto")
+    res.aliases += [(name_uz, "uz", True, 1.0), (name_ru, "ru", True, 1.0), (description, "en", True, 1.0),
+                    (head["uz"], "uz", False, 0.6), (head["ru"], "ru", False, 0.6)]
     return res
 
 
