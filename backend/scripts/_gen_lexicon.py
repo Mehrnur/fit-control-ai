@@ -79,12 +79,13 @@ crustaceans, shrimp|shrimp|Krevetka|Креветки|Shrimp|;креветка;pr
 mollusks, squid|squid|Kalmar|Кальмар|Squid|;;calamari|Mollusks, squid, mixed species, raw
 milk|milk|Sut|Молоко|Milk|;;|Milk, whole, 3.25% milkfat, with added vitamin D
 yogurt|yogurt|Yogurt|Йогурт|Yogurt|qatiq;катык;yoghurt|Yogurt, plain, whole milk
+yogurt, greek, plain, whole milk|suzma|Suzma (yunoncha yogurt)|Сюзьма (греческий йогурт)|Suzma (Greek-style strained yogurt)|suzma,yunon yogurti;сузьма,сузма,греческий йогурт;greek yogurt,strained yogurt|Yogurt, Greek, plain, whole milk
 kefir|kefir|Kefir|Кефир|Kefir|;;|Kefir, lowfat, plain
-cheese, cottage|cottage_cheese|Tvorog|Творог|Cottage cheese|suzma;творог;|Cheese, cottage, creamed, large or small curd
+cheese, cottage|cottage_cheese|Tvorog|Творог|Cottage cheese|;творог;|Cheese, cottage, creamed, large or small curd
 cheese, feta|feta|Brinza (feta)|Брынза (фета)|Feta cheese|brinza;брынза;|Cheese, feta
 cheese, cheddar|cheddar|Pishloq (chedder)|Сыр чеддер|Cheddar cheese|pishloq;сыр;cheese|Cheese, cheddar
 cheese, mozzarella|mozzarella|Pishloq (motsarella)|Сыр моцарелла|Mozzarella|pishloq;сыр;cheese|Cheese, mozzarella, whole milk
-cream, sour|sour_cream|Smetana|Сметана|Sour cream|qaymoq;;|Cream, sour, cultured
+cream, sour|sour_cream|Smetana|Сметана|Sour cream|;;|Cream, sour, cultured
 cream|cream|Qaymoq|Сливки|Cream|;;|Cream, fluid, heavy whipping
 butter|butter|Sariyog‘|Сливочное масло|Butter|saryog;масло;|Butter, salted
 egg, whole|egg|Tuxum|Яйцо|Egg|;яйца;eggs|Egg, whole, raw, fresh

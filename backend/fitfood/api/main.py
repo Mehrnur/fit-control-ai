@@ -30,6 +30,17 @@ from ..recipe_engine import ingredient_from_food, store_recipe
 app = FastAPI(title="Fit Control AI — Food API", version="0.1.0")
 
 
+@app.get("/health")
+def health():
+    """Liveness + DB check for the hosting platform."""
+    try:
+        with connect() as conn:
+            conn.execute("SELECT 1")
+        return {"status": "ok", "db": "ok"}
+    except Exception:
+        raise HTTPException(503, "database unavailable")
+
+
 def db():
     conn = connect()
     try:

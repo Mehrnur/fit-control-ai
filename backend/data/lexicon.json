@@ -1300,6 +1300,29 @@
    "canonical": "Yogurt, plain, whole milk"
   },
   {
+   "match": "yogurt, greek, plain, whole milk",
+   "key": "suzma",
+   "uz": "Suzma (yunoncha yogurt)",
+   "ru": "Сюзьма (греческий йогурт)",
+   "en": "Suzma (Greek-style strained yogurt)",
+   "synonyms": {
+    "uz": [
+     "suzma",
+     "yunon yogurti"
+    ],
+    "ru": [
+     "сузьма",
+     "сузма",
+     "греческий йогурт"
+    ],
+    "en": [
+     "greek yogurt",
+     "strained yogurt"
+    ]
+   },
+   "canonical": "Yogurt, Greek, plain, whole milk"
+  },
+  {
    "match": "kefir",
    "key": "kefir",
    "uz": "Kefir",
@@ -1319,9 +1342,7 @@
    "ru": "Творог",
    "en": "Cottage cheese",
    "synonyms": {
-    "uz": [
-     "suzma"
-    ],
+    "uz": [],
     "ru": [
      "творог"
     ],
@@ -1391,9 +1412,7 @@
    "ru": "Сметана",
    "en": "Sour cream",
    "synonyms": {
-    "uz": [
-     "qaymoq"
-    ],
+    "uz": [],
     "ru": [],
     "en": []
    },

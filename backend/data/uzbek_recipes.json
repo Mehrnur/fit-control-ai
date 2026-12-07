@@ -2322,6 +2322,431 @@
    "yield_factor_estimate": 0.8,
    "serving_weight_g": 300,
    "piece_weight_g": null
+  },
+  {
+   "dish_key": "non",
+   "code": "obi_non",
+   "name_uz": "Obi non",
+   "name_ru": "Лепёшка оби-нон",
+   "name_en": "Obi non (flatbread)",
+   "variant_uz": "Tandir non",
+   "variant_ru": "Тандырная",
+   "variant_en": "Tandoor",
+   "region": null,
+   "cooking_method_uz": "Xamirturushli xamir yumaloq yoyilib, tandirda yopiladi.",
+   "cooking_method_ru": "Дрожжевое тесто раскатывается в круглую лепёшку и выпекается в тандыре.",
+   "cooking_method_en": "Yeast dough shaped into a round flatbread and baked in a tandoor.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 1000,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 600,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "yeast",
+     "g": 10,
+     "name_uz": "Xamirturush",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 18,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.82,
+   "serving_weight_g": 100,
+   "piece_weight_g": 350
+  },
+  {
+   "dish_key": "non",
+   "code": "patir",
+   "name_uz": "Patir non",
+   "name_ru": "Патир",
+   "name_en": "Patir",
+   "variant_uz": "Sutli-sariyog‘li",
+   "variant_ru": "На молоке и масле",
+   "variant_en": "Milk and butter",
+   "region": null,
+   "cooking_method_uz": "Sut va sariyog‘ qo‘shilgan xamirdan tandirda yopiladigan qalin non.",
+   "cooking_method_ru": "Плотная лепёшка на молоке и масле, выпекается в тандыре.",
+   "cooking_method_en": "Rich flatbread with milk and butter, baked in a tandoor.",
+   "ingredients": [
+    {
+     "key": "flour_wheat",
+     "g": 1000,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "milk",
+     "g": 300,
+     "name_uz": "Sut",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 200,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "butter",
+     "g": 200,
+     "name_uz": "Sariyog‘",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "yeast",
+     "g": 8,
+     "name_uz": "Xamirturush",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 15,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.85,
+   "serving_weight_g": 100,
+   "piece_weight_g": 400
+  },
+  {
+   "dish_key": "salat",
+   "code": "achchiq_chuchuk",
+   "name_uz": "Achchiq-chuchuk",
+   "name_ru": "Ачичук",
+   "name_en": "Achichuk salad",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классический",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Pomidor va piyoz yupqa to‘g‘raladi, achchiq qalampir va tuz qo‘shiladi.",
+   "cooking_method_ru": "Помидоры и лук тонко нарезаются, добавляются острый перец и соль.",
+   "cooking_method_en": "Thinly sliced tomato and onion with hot pepper and salt.",
+   "ingredients": [
+    {
+     "key": "tomato",
+     "g": 500,
+     "name_uz": "Pomidor",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 150,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "chili_pepper",
+     "g": 10,
+     "name_uz": "Achchiq qalampir",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 5,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 1,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 1.0,
+   "serving_weight_g": 150,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "chalop",
+   "code": "chalop_classic",
+   "name_uz": "Chalop",
+   "name_ru": "Чалоп",
+   "name_en": "Chalop (cold yogurt soup)",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классический",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Qatiq suv bilan suyultiriladi, bodring va ko‘katlar qo‘shiladi.",
+   "cooking_method_ru": "Катык разбавляется водой, добавляются огурцы и зелень.",
+   "cooking_method_en": "Yogurt thinned with water, with cucumber and herbs.",
+   "ingredients": [
+    {
+     "key": "yogurt",
+     "g": 500,
+     "name_uz": "Qatiq",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "cucumber",
+     "g": 200,
+     "name_uz": "Bodring",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "dill",
+     "g": 10,
+     "name_uz": "Shivit",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "coriander_leaves",
+     "g": 10,
+     "name_uz": "Kashnich",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 5,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 1.0,
+   "serving_weight_g": 300,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "ayron",
+   "code": "ayron_classic",
+   "name_uz": "Ayron",
+   "name_ru": "Айран",
+   "name_en": "Ayran",
+   "variant_uz": "Klassik",
+   "variant_ru": "Классический",
+   "variant_en": "Classic",
+   "region": null,
+   "cooking_method_uz": "Qatiq sovuq suv va tuz bilan aralashtiriladi.",
+   "cooking_method_ru": "Катык смешивается с холодной водой и солью.",
+   "cooking_method_en": "Yogurt mixed with cold water and salt.",
+   "ingredients": [
+    {
+     "key": "yogurt",
+     "g": 500,
+     "name_uz": "Qatiq",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "water",
+     "g": 500,
+     "name_uz": "Suv",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 3,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 1.0,
+   "serving_weight_g": 250,
+   "piece_weight_g": null
+  },
+  {
+   "dish_key": "kabob",
+   "code": "lyulya_kabob",
+   "name_uz": "Lyulya kabob",
+   "name_ru": "Люля-кебаб",
+   "name_en": "Lula kebab",
+   "variant_uz": "Qiymali",
+   "variant_ru": "Из фарша",
+   "variant_en": "Minced meat",
+   "region": null,
+   "cooking_method_uz": "Qiyma piyoz va dumba yog‘i bilan aralashtirilib, sixda cho‘g‘da pishiriladi.",
+   "cooking_method_ru": "Фарш с луком и курдючным жиром жарится на шампурах на углях.",
+   "cooking_method_en": "Minced meat with onion and tail fat, grilled on skewers.",
+   "ingredients": [
+    {
+     "key": "lamb",
+     "g": 1000,
+     "name_uz": "Qo‘y go‘shti (qiyma)",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 300,
+     "name_uz": "Piyoz",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "lamb_tallow",
+     "g": 100,
+     "name_uz": "Dumba yog‘i",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "salt",
+     "g": 15,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "cumin",
+     "g": 3,
+     "name_uz": "Zira",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.7,
+   "serving_weight_g": 160,
+   "piece_weight_g": 80
+  },
+  {
+   "dish_key": "kabob",
+   "code": "tovuq_shashlik",
+   "name_uz": "Tovuq shashlik",
+   "name_ru": "Шашлык из курицы",
+   "name_en": "Chicken shashlik",
+   "variant_uz": "Marinadlangan",
+   "variant_ru": "Маринованный",
+   "variant_en": "Marinated",
+   "region": null,
+   "cooking_method_uz": "Tovuq go‘shti piyoz va qatiqda marinadlanib, sixda cho‘g‘da pishiriladi.",
+   "cooking_method_ru": "Курица маринуется в луке и катыке, жарится на шампурах.",
+   "cooking_method_en": "Chicken marinated in onion and yogurt, grilled on skewers.",
+   "ingredients": [
+    {
+     "key": "chicken",
+     "g": 1000,
+     "name_uz": "Tovuq go‘shti",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "onion",
+     "g": 200,
+     "name_uz": "Piyoz (marinad)",
+     "state": "raw",
+     "retention": 0.3
+    },
+    {
+     "key": "yogurt",
+     "g": 100,
+     "name_uz": "Qatiq (marinad)",
+     "state": null,
+     "retention": 0.5
+    },
+    {
+     "key": "salt",
+     "g": 15,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "black_pepper",
+     "g": 3,
+     "name_uz": "Qora murch",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.7,
+   "serving_weight_g": 200,
+   "piece_weight_g": 100
+  },
+  {
+   "dish_key": "baliq",
+   "code": "baliq_qovurma",
+   "name_uz": "Baliq qovurma",
+   "name_ru": "Жареная рыба",
+   "name_en": "Fried fish",
+   "variant_uz": "Zog‘ora baliq",
+   "variant_ru": "Карп",
+   "variant_en": "Carp",
+   "region": null,
+   "cooking_method_uz": "Baliq unga belanib, yog‘da qovuriladi.",
+   "cooking_method_ru": "Рыба обваливается в муке и жарится в масле.",
+   "cooking_method_en": "Fish dredged in flour and pan-fried.",
+   "ingredients": [
+    {
+     "key": "carp",
+     "g": 1000,
+     "name_uz": "Zog‘ora baliq",
+     "state": "raw",
+     "retention": 1.0
+    },
+    {
+     "key": "flour_wheat",
+     "g": 50,
+     "name_uz": "Un",
+     "state": null,
+     "retention": 1.0
+    },
+    {
+     "key": "oil_cottonseed",
+     "g": 150,
+     "name_uz": "Paxta yog‘i (qovurish uchun)",
+     "state": null,
+     "retention": 0.3
+    },
+    {
+     "key": "salt",
+     "g": 15,
+     "name_uz": "Tuz",
+     "state": null,
+     "retention": 1.0
+    }
+   ],
+   "yield_factor_estimate": 0.8,
+   "serving_weight_g": 200,
+   "piece_weight_g": null
   }
  ]
 }

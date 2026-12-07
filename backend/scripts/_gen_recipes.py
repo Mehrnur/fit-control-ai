@@ -134,5 +134,37 @@ add("sutli_botqa", "sutli_botqa_rice", "Sutli bo‘tqa", "Молочная ка�
     "Guruch suv va sutda qaynatiladi, shakar va sariyog‘ qo‘shiladi.", "Рис варится в воде и молоке, добавляются сахар и масло.", "Rice simmered in water and milk, sugar and butter added.",
     [I("rice_white", 200, "Guruch", "raw"), I("milk", 1000, "Sut"), I("water", 400, "Suv"), I("sugar", 40, "Shakar"),
      I("butter", 30, "Sariyog‘"), I("salt", 3, "Tuz")], 0.8, 300)
+
+# --- non, salatlar, ichimliklar, kabob, baliq (DRAFT proportions, quality C, estimated) ---
+add("non", "obi_non", "Obi non", "Лепёшка оби-нон", "Obi non (flatbread)", "Tandir non", "Тандырная", "Tandoor",
+    "Xamirturushli xamir yumaloq yoyilib, tandirda yopiladi.", "Дрожжевое тесто раскатывается в круглую лепёшку и выпекается в тандыре.", "Yeast dough shaped into a round flatbread and baked in a tandoor.",
+    [I("flour_wheat", 1000, "Un"), I("water", 600, "Suv"), I("yeast", 10, "Xamirturush"), I("salt", 18, "Tuz")], 0.82, 100, piece_g=350)
+add("non", "patir", "Patir non", "Патир", "Patir", "Sutli-sariyog‘li", "На молоке и масле", "Milk and butter",
+    "Sut va sariyog‘ qo‘shilgan xamirdan tandirda yopiladigan qalin non.", "Плотная лепёшка на молоке и масле, выпекается в тандыре.", "Rich flatbread with milk and butter, baked in a tandoor.",
+    [I("flour_wheat", 1000, "Un"), I("milk", 300, "Sut"), I("water", 200, "Suv"), I("butter", 200, "Sariyog‘"),
+     I("yeast", 8, "Xamirturush"), I("salt", 15, "Tuz")], 0.85, 100, piece_g=400)
+add("salat", "achchiq_chuchuk", "Achchiq-chuchuk", "Ачичук", "Achichuk salad", "Klassik", "Классический", "Classic",
+    "Pomidor va piyoz yupqa to‘g‘raladi, achchiq qalampir va tuz qo‘shiladi.", "Помидоры и лук тонко нарезаются, добавляются острый перец и соль.", "Thinly sliced tomato and onion with hot pepper and salt.",
+    [I("tomato", 500, "Pomidor", "raw"), I("onion", 150, "Piyoz", "raw"), I("chili_pepper", 10, "Achchiq qalampir", "raw"),
+     I("salt", 5, "Tuz"), I("black_pepper", 1, "Qora murch")], 1.0, 150)
+add("chalop", "chalop_classic", "Chalop", "Чалоп", "Chalop (cold yogurt soup)", "Klassik", "Классический", "Classic",
+    "Qatiq suv bilan suyultiriladi, bodring va ko‘katlar qo‘shiladi.", "Катык разбавляется водой, добавляются огурцы и зелень.", "Yogurt thinned with water, with cucumber and herbs.",
+    [I("yogurt", 500, "Qatiq"), I("water", 500, "Suv"), I("cucumber", 200, "Bodring", "raw"), I("dill", 10, "Shivit"),
+     I("coriander_leaves", 10, "Kashnich", "raw"), I("salt", 5, "Tuz")], 1.0, 300)
+add("ayron", "ayron_classic", "Ayron", "Айран", "Ayran", "Klassik", "Классический", "Classic",
+    "Qatiq sovuq suv va tuz bilan aralashtiriladi.", "Катык смешивается с холодной водой и солью.", "Yogurt mixed with cold water and salt.",
+    [I("yogurt", 500, "Qatiq"), I("water", 500, "Suv"), I("salt", 3, "Tuz")], 1.0, 250)
+add("kabob", "lyulya_kabob", "Lyulya kabob", "Люля-кебаб", "Lula kebab", "Qiymali", "Из фарша", "Minced meat",
+    "Qiyma piyoz va dumba yog‘i bilan aralashtirilib, sixda cho‘g‘da pishiriladi.", "Фарш с луком и курдючным жиром жарится на шампурах на углях.", "Minced meat with onion and tail fat, grilled on skewers.",
+    [I("lamb", 1000, "Qo‘y go‘shti (qiyma)", "raw"), I("onion", 300, "Piyoz", "raw"), I("lamb_tallow", 100, "Dumba yog‘i"),
+     I("salt", 15, "Tuz"), I("black_pepper", 3, "Qora murch"), I("cumin", 3, "Zira")], 0.7, 160, piece_g=80)
+add("kabob", "tovuq_shashlik", "Tovuq shashlik", "Шашлык из курицы", "Chicken shashlik", "Marinadlangan", "Маринованный", "Marinated",
+    "Tovuq go‘shti piyoz va qatiqda marinadlanib, sixda cho‘g‘da pishiriladi.", "Курица маринуется в луке и катыке, жарится на шампурах.", "Chicken marinated in onion and yogurt, grilled on skewers.",
+    [I("chicken", 1000, "Tovuq go‘shti", "raw"), I("onion", 200, "Piyoz (marinad)", "raw", 0.3),
+     I("yogurt", 100, "Qatiq (marinad)", None, 0.5), I("salt", 15, "Tuz"), I("black_pepper", 3, "Qora murch")], 0.7, 200, piece_g=100)
+add("baliq", "baliq_qovurma", "Baliq qovurma", "Жареная рыба", "Fried fish", "Zog‘ora baliq", "Карп", "Carp",
+    "Baliq unga belanib, yog‘da qovuriladi.", "Рыба обваливается в муке и жарится в масле.", "Fish dredged in flour and pan-fried.",
+    [I("carp", 1000, "Zog‘ora baliq", "raw"), I("flour_wheat", 50, "Un"), I("oil_cottonseed", 150, "Paxta yog‘i (qovurish uchun)", None, 0.3),
+     I("salt", 15, "Tuz")], 0.8, 200)
 json.dump({"_note": __doc__, "recipes": R}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(R), "recipes,", len({r['dish_key'] for r in R}), "dishes")

@@ -1,0 +1,27 @@
+# Render.com Blueprint (one option; Fly.io / Railway / Cloud Run work the same way with the Dockerfile).
+# Database = Supabase Postgres. Set the secret values in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: fit-control-ai-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    plan: starter
+    envVars:
+      - key: DATABASE_URL          # Supabase → Connect → Session pooler URI (port 5432)
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: food-images
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_VISION_MODEL
+        value: gpt-6.2-astra
+      - key: AUTH_DEV_HEADER
+        value: "false"
+      - key: WEB_CONCURRENCY
+        value: "2"

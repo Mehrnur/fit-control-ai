@@ -70,3 +70,8 @@ def test_diary_idempotent_sync_recent_favorites(imported):
     assert client.get("/api/foods/recent", headers=UID).json()[0]["id"] == apple
     client.post("/api/favorites", headers=UID, json={"food_id": apple})
     assert client.get("/api/favorites", headers=UID).json()[0]["id"] == apple
+
+
+def test_health(imported):
+    r = client.get("/health")
+    assert r.status_code == 200 and r.json()["db"] == "ok"

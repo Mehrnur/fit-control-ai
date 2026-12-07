@@ -1,0 +1,26 @@
+# Local development: Postgres 16 + API. `docker compose up --build`, then
+#   docker compose exec api python -m fitfood.cli migrate
+#   docker compose exec -T db pg_restore -U fit -d fitfood --no-owner < fitfood_usda_YYYY-MM-DD.dump
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fit
+      POSTGRES_PASSWORD: fit
+      POSTGRES_DB: fitfood
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fit -d fitfood"]
+      interval: 5s
+      retries: 10
+  api:
+    build: .
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql://fit:fit@db:5432/fitfood
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:
