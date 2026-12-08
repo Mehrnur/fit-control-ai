@@ -1,5 +1,5 @@
 # Render.com Blueprint (one option; Fly.io / Railway / Cloud Run work the same way with the Dockerfile).
-# Database = Supabase Postgres. Set the secret values in the Render dashboard (sync: false).
+# Database = Supabase Postgres. Paste the Session pooler URI as-is into DATABASE_URL (brackets/special chars are handled).
 services:
   - type: web
     name: fit-control-ai-api
@@ -7,13 +7,13 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
-    plan: starter
+    plan: free
     envVars:
       - key: DATABASE_URL          # Supabase → Connect → Session pooler URI (port 5432)
         sync: false
       - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
+        value: https://pakhqshtldtnbdbnksin.supabase.co
+      - key: SUPABASE_ANON_KEY     # Supabase → Project Settings → API Keys → publishable key
         sync: false
       - key: SUPABASE_STORAGE_BUCKET
         value: food-images

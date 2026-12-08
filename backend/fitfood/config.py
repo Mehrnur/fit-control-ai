@@ -4,6 +4,20 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+import re
+import urllib.parse
+
+
+def clean_db_url(raw: str) -> str:
+    """Accept a pasted Supabase URI as-is: strips "[ ]" left around the password and
+    percent-encodes special characters (, & % @ ...) in it."""
+    m = re.match(r"^(postgres(?:ql)?://)([^:/@]+):(.*)@([^@]+)$", raw.strip())
+    if not m:
+        return raw.strip()
+    scheme, user, pw, rest = m.groups()
+    if pw.startswith("[") and pw.endswith("]"):
+        pw = pw[1:-1]
+    return f"{scheme}{user}:{urllib.parse.quote(urllib.parse.unquote(pw), safe='')}@{rest}"
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -25,7 +39,7 @@ _load_dotenv()
 
 @dataclass(frozen=True)
 class Settings:
-    database_url: str = os.getenv("DATABASE_URL", "postgresql://fit:fit@localhost:5432/fitfood")
+    database_url: str = clean_db_url(os.getenv("DATABASE_URL", "postgresql://fit:fit@localhost:5432/fitfood"))
     usda_api_key: str | None = os.getenv("USDA_API_KEY") or None
     usda_api_base: str = os.getenv("USDA_API_BASE", "https://api.nal.usda.gov/fdc/v1")
     openai_api_key: str | None = os.getenv("OPENAI_API_KEY") or None

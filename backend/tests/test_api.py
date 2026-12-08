@@ -85,3 +85,10 @@ def test_diary_delete_by_client_id(imported):
     assert client.delete(f"/api/diary/{cid}", headers=UID).status_code == 204
     day = client.get("/api/diary", params={"date": "2000-01-01"}, headers=UID)
     assert day.status_code == 200
+
+
+def test_clean_db_url_handles_pasted_supabase_uri():
+    from fitfood.config import clean_db_url
+    assert clean_db_url("postgresql://postgres.x:[a,b&c%]@h.pooler.supabase.com:5432/postgres") == \
+        "postgresql://postgres.x:a%2Cb%26c%25@h.pooler.supabase.com:5432/postgres"
+    assert clean_db_url("postgresql://fit:fit@localhost:5432/fitfood") == "postgresql://fit:fit@localhost:5432/fitfood"

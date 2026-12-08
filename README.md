@@ -112,7 +112,7 @@ docker compose up --build            # lokal: Postgres 16 + API (http://localhos
 ```
 
 Hosting uchun (Render, Fly.io, Railway, Cloud Run — Dockerfile hammasida ishlaydi):
-`backend/render.yaml` — Render Blueprint. Kalitlar (DATABASE_URL, SUPABASE_URL, OPENAI_API_KEY)
+`render.yaml` — Render Blueprint. Kalitlar (DATABASE_URL, SUPABASE_URL, OPENAI_API_KEY)
 platformaning sozlamalariga kiritiladi, kodga yoki rasmga emas.
 
 ## Mobile (Flutter)
