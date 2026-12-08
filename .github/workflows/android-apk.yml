@@ -17,13 +17,18 @@ jobs:
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter test
-      # Without SUPABASE_URL the app runs in offline mode from the bundled food pack.
-      # Add repository secrets SUPABASE_URL / SUPABASE_ANON_KEY / API_BASE_URL to build the online version.
-      - run: >
-          flutter build apk --release --split-per-abi
-          --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
-          --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
-          --dart-define=API_BASE_URL=${{ secrets.API_BASE_URL }}
+      # Online build when the repository secret SUPABASE_ANON_KEY (Supabase publishable key) exists;
+      # otherwise an offline build from the bundled food pack.
+      - env:
+          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SB_URL: ${{ secrets.SUPABASE_URL || 'https://pakhqshtldtnbdbnksin.supabase.co' }}
+          API: ${{ secrets.API_BASE_URL || 'https://fit-control-ai-api.onrender.com' }}
+        run: |
+          if [ -z "$KEY" ]; then SB_URL=""; echo "No SUPABASE_ANON_KEY secret: offline build"; fi
+          flutter build apk --release --split-per-abi \
+            --dart-define=SUPABASE_URL="$SB_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$KEY" \
+            --dart-define=API_BASE_URL="$API"
       - uses: actions/upload-artifact@v4
         with:
           name: fit-control-apk
