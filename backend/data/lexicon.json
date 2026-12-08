@@ -1283,12 +1283,13 @@
   {
    "match": "yogurt",
    "key": "yogurt",
-   "uz": "Yogurt",
-   "ru": "Йогурт",
+   "uz": "Qatiq (yogurt)",
+   "ru": "Йогурт (катык)",
    "en": "Yogurt",
    "synonyms": {
     "uz": [
-     "qatiq"
+     "qatiq",
+     "yogurt"
     ],
     "ru": [
      "катык"

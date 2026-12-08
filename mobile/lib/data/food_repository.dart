@@ -62,13 +62,19 @@ class FoodRepository {
   }
 
   /// First launch: load the food pack shipped inside the app, so search works with no server.
+  /// Also reloads when a new app version ships a different pack.
   Future<int> loadBundledPackIfEmpty() async {
-    if (await db.foodCount() > 0) return 0;
     final data = await rootBundle.load('assets/offline_pack.sqlite');
+    final docs = await getApplicationDocumentsDirectory();
+    final marker = File('${docs.path}/bundled_pack_version');
+    final version = '${data.lengthInBytes}';
+    if (await db.foodCount() > 0 && marker.existsSync() && marker.readAsStringSync() == version) return 0;
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/bundled_pack.sqlite')
       ..writeAsBytesSync(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
-    return loadPackFile(file);
+    final n = await loadPackFile(file);
+    marker.writeAsStringSync(version);
+    return n;
   }
 
   /// Download the offline pack (SQLite produced by the backend) and load it into Drift.
@@ -91,6 +97,11 @@ class FoodRepository {
       await db.transaction(() async {
         await db.delete(db.aliases).go();
         await db.delete(db.portions).go();
+        // drop foods that left the catalog, unless the user used or starred them
+        final ids = {for (final r in foods) r['id'] as String};
+        await (db.delete(db.foods)
+              ..where((f) => f.id.isNotIn(ids) & f.isFavorite.equals(false) & f.lastUsedAt.isNull()))
+            .go();
         await db.batch((b) {
           b.insertAllOnConflictUpdate(db.foods, [
             for (final r in foods)

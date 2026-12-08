@@ -11,7 +11,7 @@ void main() {
     final db = AppDatabase(NativeDatabase.memory());
     final repo = FoodRepository(ApiClient(baseUrl: 'http://127.0.0.1:9', token: () => null), db);
     final n = await repo.loadPackFile(File('assets/offline_pack.sqlite').copySync('${Directory.systemTemp.path}/p.sqlite'));
-    expect(n, greaterThan(10000));
+    expect(n, greaterThan(400));
     expect(await db.foodCount(), n);
     for (final q in ['olma', 'яблоко', 'apple', 'osh', 'suzma']) {
       expect(await db.searchOffline(q), isNotEmpty, reason: q);

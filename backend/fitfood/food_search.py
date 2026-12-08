@@ -54,7 +54,7 @@ SELECT f.id, f.name_uz, f.name_ru, f.name_en, f.preparation_state::text, f.brand
   JOIN food_items f ON f.id = m.food_id
   JOIN food_categories c ON c.id = f.category_id
   JOIN food_sources s ON s.id = f.source_id
- WHERE f.is_active AND f.duplicate_of_id IS NULL
+ WHERE f.is_active AND f.duplicate_of_id IS NULL AND f.catalog_visible
    {filters}
  ORDER BY score DESC, f.popularity DESC, f.name_en
  LIMIT %(limit)s OFFSET %(offset)s
@@ -120,7 +120,7 @@ def export_offline_pack(conn, path: Path, top_n: int = 3000) -> int:
                   f.brand_name, f.calories_kcal, f.protein_g, f.fat_g, f.carbohydrate_g, f.fiber_g, f.sugar_g,
                   f.data_quality::text, s.code AS source, f.popularity, f.is_liquid
              FROM food_items f JOIN food_categories c ON c.id=f.category_id JOIN food_sources s ON s.id=f.source_id
-            WHERE f.is_active AND f.duplicate_of_id IS NULL
+            WHERE f.is_active AND f.duplicate_of_id IS NULL AND f.catalog_visible
               AND NOT EXISTS (SELECT 1 FROM user_custom_foods u WHERE u.food_id=f.id)
             ORDER BY (c.code = 'uzbek_foods') DESC, f.popularity DESC, f.data_quality, f.name_en
             LIMIT %s""", (top_n,)).fetchall()

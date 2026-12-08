@@ -78,7 +78,7 @@ fish, cod|cod|Treska|Треска|Cod|;;|Fish, cod, Atlantic, raw
 crustaceans, shrimp|shrimp|Krevetka|Креветки|Shrimp|;креветка;prawn|Crustaceans, shrimp, raw
 mollusks, squid|squid|Kalmar|Кальмар|Squid|;;calamari|Mollusks, squid, mixed species, raw
 milk|milk|Sut|Молоко|Milk|;;|Milk, whole, 3.25% milkfat, with added vitamin D
-yogurt|yogurt|Yogurt|Йогурт|Yogurt|qatiq;катык;yoghurt|Yogurt, plain, whole milk
+yogurt|yogurt|Qatiq (yogurt)|Йогурт (катык)|Yogurt|qatiq,yogurt;катык;yoghurt|Yogurt, plain, whole milk
 yogurt, greek, plain, whole milk|suzma|Suzma (yunoncha yogurt)|Сюзьма (греческий йогурт)|Suzma (Greek-style strained yogurt)|suzma,yunon yogurti;сузьма,сузма,греческий йогурт;greek yogurt,strained yogurt|Yogurt, Greek, plain, whole milk
 kefir|kefir|Kefir|Кефир|Kefir|;;|Kefir, lowfat, plain
 cheese, cottage|cottage_cheese|Tvorog|Творог|Cottage cheese|;творог;|Cheese, cottage, creamed, large or small curd

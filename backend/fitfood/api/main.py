@@ -111,7 +111,7 @@ def _portions(conn, food_id):
 @app.get("/api/foods")
 def list_foods(category: str | None = None, state: str | None = None, source: str | None = None,
                limit: int = Query(50, le=200), offset: int = 0, conn=Depends(db)):
-    where, p = ["f.is_active", "f.duplicate_of_id IS NULL",
+    where, p = ["f.is_active", "f.duplicate_of_id IS NULL", "f.catalog_visible",
                 "NOT EXISTS (SELECT 1 FROM user_custom_foods u WHERE u.food_id=f.id AND u.is_private)"], []
     if category:
         where.append("c.code=%s"); p.append(category)
@@ -170,10 +170,14 @@ def get_food(food_id: uuid.UUID, conn=Depends(db), user=Depends(current_user)):
         "SELECT alias, lang::text FROM food_aliases WHERE food_id=%s AND lang <> 'translit' ORDER BY is_primary DESC, weight DESC", (food_id,))]
     variants = conn.execute(
         """SELECT id, name_uz, name_en, preparation_state::text, calories_kcal FROM food_items
-            WHERE base_food_key=%s AND id<>%s AND is_active AND duplicate_of_id IS NULL
+            WHERE base_food_key=%s AND id<>%s AND is_active AND duplicate_of_id IS NULL AND catalog_visible
               AND source_id IN (SELECT id FROM food_sources WHERE is_official)
             ORDER BY popularity DESC LIMIT 20""", (row["base_food_key"], food_id)).fetchall() if row["base_food_key"] else []
     out["preparation_variants"] = [_clean(v) for v in variants]
+    # other records shown under the same name (cultivars, other samples/sources)
+    out["variants"] = [_clean(v) for v in conn.execute(
+        """SELECT id, name_en, calories_kcal, protein_g, fat_g, carbohydrate_g, data_quality::text
+             FROM food_items WHERE variant_of_id=%s AND is_active ORDER BY name_en""", (food_id,))]
     return out
 
 
@@ -290,7 +294,7 @@ def request_verification(body: VerifyIn, conn=Depends(db), user=Depends(require_
 def categories(conn=Depends(db)):
     return [_clean(r) for r in conn.execute(
         """SELECT c.id, c.code, c.name_uz, c.name_ru, c.name_en, c.sort_order,
-                  (SELECT count(*) FROM food_items f WHERE f.category_id=c.id AND f.is_active AND f.duplicate_of_id IS NULL) AS food_count
+                  (SELECT count(*) FROM food_items f WHERE f.category_id=c.id AND f.is_active AND f.duplicate_of_id IS NULL AND f.catalog_visible) AS food_count
              FROM food_categories c ORDER BY c.sort_order""")]
 
 

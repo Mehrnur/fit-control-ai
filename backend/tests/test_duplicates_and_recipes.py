@@ -40,3 +40,26 @@ def test_system_recipe_from_official_ingredients(imported, conn):
     assert row["q"] == "C" and float(row["calories_kcal"]) == pytest.approx(res.per_100g["calories_kcal"], abs=0.01)
     ing = conn.execute("SELECT count(*) n FROM recipe_ingredients WHERE recipe_id=%s", (ids["recipe_id"],)).fetchone()["n"]
     assert ing == 7
+
+
+def test_same_source_same_name_is_duplicate():
+    a = {"id": "1", "name_en": "Milk, whole, 3.25% milkfat", "source_id": "f", "preparation_state": None,
+         "data_quality": "A", "calories_kcal": 60, "protein_g": 3.2, "fat_g": 3.3, "carbohydrate_g": 4.6}
+    b = {**a, "id": "2", "calories_kcal": None}
+    pairs = duplicate_detector.find_duplicates([a, b])
+    assert [(p.master_id, p.duplicate_id, p.reason) for p in pairs] == [("1", "2", "same_source_same_name")]
+
+
+def test_catalog_shows_each_name_once_and_no_english(imported, conn):
+    duplicate_detector.run(conn)
+    rows = conn.execute("""SELECT name_uz, preparation_state::text AS s FROM food_items
+                            WHERE is_active AND duplicate_of_id IS NULL AND catalog_visible""").fetchall()
+    keys = [(r["name_uz"].lower(), r["s"]) for r in rows]
+    assert rows and len(keys) == len(set(keys))
+    assert all(r["name_uz"] for r in rows)
+
+
+def test_similar_threshold():
+    a = {"calories_kcal": 52, "protein_g": 0.3, "fat_g": 0.2, "carbohydrate_g": 13.8}
+    assert duplicate_detector._similar(a, {**a, "calories_kcal": 58})
+    assert not duplicate_detector._similar(a, {**a, "calories_kcal": 134})

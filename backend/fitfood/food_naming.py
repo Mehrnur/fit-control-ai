@@ -1,7 +1,8 @@
 """UZ / RU / EN names and search aliases for source records (USDA descriptions are English only).
 
-Names come from data/lexicon.json (reviewed language data). Unknown descriptors are kept
-in English in brackets so variants stay distinguishable; such names are marked 'auto'
+Names come from data/lexicon.json (reviewed language data). Untranslated English descriptors are
+NOT copied into UZ/RU names (they stay in name_en); records that end up with the same UZ name are
+grouped by the catalog step (duplicate_detector.build_catalog). Names are marked 'auto'
 (machine-composed) until a person verifies them. Items with no lexicon match keep
 name_uz/name_ru = NULL and status 'missing' — they still get English + translit aliases.
 """
@@ -107,14 +108,14 @@ def name_usda_food(description: str, prep_state: str) -> NameResult:
             s += f", {prep_word}"
         if mods:
             s += ", " + ", ".join(mods)
-        if untranslated:
-            s += f" ({', '.join(untranslated)})"
-        return s
+        return s  # untranslated English details stay in name_en only
 
     name_uz = compose(entry["uz"], prep["uz"] if prep else None, mod_uz)
     name_ru = compose(entry["ru"], prep["ru"] if prep else None, mod_ru)
 
-    res = NameResult(entry["key"], name_uz, name_ru, description, "auto", is_canonical=canonical)
+    # dropped English details → the UZ/RU name is incomplete: kept for search, hidden from the catalog
+    res = NameResult(entry["key"], name_uz, name_ru, description, "missing" if untranslated else "auto",
+                     is_canonical=canonical)
     # display names
     res.aliases += [(name_uz, "uz", True, 1.0), (name_ru, "ru", True, 1.0), (description, "en", True, 1.0)]
     # base names are what people actually type: "olma", "яблоко", "apple"
@@ -146,11 +147,11 @@ def _name_by_head(description: str, prep_state: str) -> NameResult:
 
     def compose(base, prep_word, mods):
         s = base + (f", {prep_word}" if prep_word else "") + ("".join(f", {m}" for m in mods))
-        return s + (f" ({', '.join(untranslated)})" if untranslated else "")
+        return s  # untranslated English details stay in name_en only
 
     name_uz = compose(head["uz"], prep["uz"] if prep else None, mod_uz)
     name_ru = compose(head["ru"], prep["ru"] if prep else None, mod_ru)
-    res = NameResult(None, name_uz, name_ru, description, "auto")
+    res = NameResult(None, name_uz, name_ru, description, "missing" if untranslated else "auto")
     res.aliases += [(name_uz, "uz", True, 1.0), (name_ru, "ru", True, 1.0), (description, "en", True, 1.0),
                     (head["uz"], "uz", False, 0.6), (head["ru"], "ru", False, 0.6)]
     return res
