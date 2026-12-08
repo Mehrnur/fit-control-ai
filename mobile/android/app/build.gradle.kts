@@ -31,11 +31,23 @@ android {
         multiDexEnabled = true
     }
 
+    // One permanent key (from CI secret ANDROID_KEYSTORE_B64) so a new APK installs over the old one
+    // and keeps the user's data. Without it: debug key (fine for local runs).
+    val releaseStore = System.getenv("FIT_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (releaseStore != null) {
+            create("release") {
+                storeFile = releaseStore
+                storePassword = System.getenv("FIT_KEYSTORE_PASSWORD")
+                keyAlias = "fitcontrol"
+                keyPassword = System.getenv("FIT_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseStore != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
 }

@@ -19,6 +19,16 @@ jobs:
       - run: flutter test
       # Online build when the repository secret SUPABASE_ANON_KEY (Supabase publishable key) exists;
       # otherwise an offline build from the bundled food pack.
+      - name: Permanent signing key (so updates keep user data)
+        env: {KS: "${{ secrets.ANDROID_KEYSTORE_B64 }}"}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/fit.jks"
+            echo "FIT_KEYSTORE=$RUNNER_TEMP/fit.jks" >> "$GITHUB_ENV"
+            echo "FIT_KEYSTORE_PASSWORD=fitcontrol-sideload" >> "$GITHUB_ENV"
+          else
+            echo "No ANDROID_KEYSTORE_B64 secret: debug-signed APK"
+          fi
       - env:
           KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           SB_URL: ${{ secrets.SUPABASE_URL || 'https://pakhqshtldtnbdbnksin.supabase.co' }}
