@@ -1,0 +1,51 @@
+name: Load food database into Supabase
+# Run manually: Actions → "Load food database into Supabase" → Run workflow.
+# Needs repository secret SUPABASE_DB_URL = Supabase → Connect → "Session pooler" URI (port 5432, with your DB password).
+on:
+  workflow_dispatch:
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    services:
+      pg:
+        image: postgres:16
+        env: {POSTGRES_USER: fit, POSTGRES_PASSWORD: fit, POSTGRES_DB: fitfood}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U fit" --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://fit:fit@localhost:5432/fitfood
+      PGPASSWORD: fit
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - name: Check target database is empty
+        env: {TARGET: "${{ secrets.SUPABASE_DB_URL }}"}
+        run: |
+          test -n "$TARGET" || { echo "::error::Secret SUPABASE_DB_URL is not set"; exit 1; }
+          n=$(psql "$TARGET" -Atc "SELECT to_regclass('public.food_items') IS NOT NULL")
+          if [ "$n" = "t" ]; then echo "::error::Supabase already has the food tables - nothing loaded"; exit 1; fi
+      - name: Download USDA FoodData Central (CC0)
+        run: |
+          mkdir -p /tmp/usda && cd /tmp/usda
+          for f in FoodData_Central_sr_legacy_food_csv_2018-04 FoodData_Central_foundation_food_csv_2026-10-29 FoodData_Central_survey_food_csv_2024-10-31; do
+            curl -sSfLO "https://fdc.nal.usda.gov/fdc-datasets/$f.zip" && unzip -q "$f.zip"
+          done
+          ls
+      - name: Import into a local database
+        run: |
+          python -m fitfood.cli migrate
+          python -m fitfood.importers.usda_importer csv --dir /tmp/usda/FoodData_Central_sr_legacy_food_csv_2018-04 --dataset sr_legacy
+          python -m fitfood.importers.usda_importer csv --dir /tmp/usda/FoodData_Central_foundation_food_csv_2026-10-29 --dataset foundation
+          python -m fitfood.importers.usda_importer csv --dir /tmp/usda/FoodData_Central_survey_food_csv_2024-10-31 --dataset fndds
+          python -m fitfood.cli duplicates
+          python -m fitfood.cli recipes > /dev/null
+          python -m fitfood.cli stats
+      - name: Load into Supabase
+        env: {TARGET: "${{ secrets.SUPABASE_DB_URL }}"}
+        run: |
+          scripts/build_supabase_sql.sh "$DATABASE_URL" /tmp/fitfood_supabase.sql
+          psql "$TARGET" -q -f /tmp/fitfood_supabase.sql 2>&1 | { grep -v NOTICE || true; }
+          psql "$TARGET" -Atc "SELECT 'foods: ' || count(*) FROM food_items"
