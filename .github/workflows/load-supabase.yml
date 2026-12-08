@@ -21,11 +21,29 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -r requirements.txt
-      - name: Check target database is empty
-        env: {TARGET: "${{ secrets.SUPABASE_DB_URL }}"}
+      - name: Prepare Supabase connection (secret stays masked)
+        env: {RAW: "${{ secrets.SUPABASE_DB_URL }}"}
         run: |
-          test -n "$TARGET" || { echo "::error::Secret SUPABASE_DB_URL is not set"; exit 1; }
-          n=$(psql "$TARGET" -Atc "SELECT to_regclass('public.food_items') IS NOT NULL")
+          test -n "$RAW" || { echo "::error::Secret SUPABASE_DB_URL is not set"; exit 1; }
+          python - <<'PY'
+          import os, re, urllib.parse
+          raw = os.environ["RAW"].strip()
+          m = re.match(r"^(postgres(?:ql)?://)([^:/@]+):(.*)@([^@]+)$", raw)
+          if not m:
+              print("::error::SUPABASE_DB_URL must look like postgresql://USER:PASSWORD@HOST:5432/postgres"); raise SystemExit(1)
+          scheme, user, pw, rest = m.groups()
+          if pw.startswith("[") and pw.endswith("]"):
+              pw = pw[1:-1]  # "[YOUR-PASSWORD]" brackets left in by mistake
+          pw = urllib.parse.unquote(pw)
+          enc = urllib.parse.quote(pw, safe="")
+          for v in {pw, enc, raw}:
+              print(f"::add-mask::{v}")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"TARGET={scheme}{user}:{enc}@{rest}\n")
+          PY
+      - name: Check target database is empty
+        run: |
+          n=$(psql "$TARGET" -Atc "SELECT to_regclass('public.food_items') IS NOT NULL" 2>&1) || { echo "::error::Cannot connect to Supabase (check password / Session pooler URI)"; exit 1; }
           if [ "$n" = "t" ]; then echo "::error::Supabase already has the food tables - nothing loaded"; exit 1; fi
       - name: Download USDA FoodData Central (CC0)
         run: |
@@ -44,7 +62,6 @@ jobs:
           python -m fitfood.cli recipes > /dev/null
           python -m fitfood.cli stats
       - name: Load into Supabase
-        env: {TARGET: "${{ secrets.SUPABASE_DB_URL }}"}
         run: |
           scripts/build_supabase_sql.sh "$DATABASE_URL" /tmp/fitfood_supabase.sql
           psql "$TARGET" -q -f /tmp/fitfood_supabase.sql 2>&1 | { grep -v NOTICE || true; }
