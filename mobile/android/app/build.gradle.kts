@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "uz.fitcontrol.fit_control"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
