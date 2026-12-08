@@ -18,6 +18,10 @@ subprojects {
 subprojects {
     project.evaluationDependsOn(":app")
 }
+// Android lint "vital" checks crash inside a plugin (image_picker_android) on CI; skip them for release builds.
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
