@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 backend/data/raw/
 *.sqlite
+!mobile/assets/offline_pack.sqlite
