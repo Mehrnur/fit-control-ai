@@ -51,13 +51,13 @@ jobs:
           for f in FoodData_Central_sr_legacy_food_csv_2018-04 FoodData_Central_foundation_food_csv_2026-10-29 FoodData_Central_survey_food_csv_2024-10-31; do
             curl -sSfLO "https://fdc.nal.usda.gov/fdc-datasets/$f.zip" && unzip -q "$f.zip"
           done
-          ls
+          find /tmp/usda -name food.csv
       - name: Import into a local database
         run: |
           python -m fitfood.cli migrate
-          python -m fitfood.importers.usda_importer csv --dir /tmp/usda/FoodData_Central_sr_legacy_food_csv_2018-04 --dataset sr_legacy
-          python -m fitfood.importers.usda_importer csv --dir /tmp/usda/FoodData_Central_foundation_food_csv_2026-10-29 --dataset foundation
-          python -m fitfood.importers.usda_importer csv --dir /tmp/usda/FoodData_Central_survey_food_csv_2024-10-31 --dataset fndds
+          python -m fitfood.importers.usda_importer csv --dir "$(dirname "$(find /tmp/usda/FoodData_Central_sr_legacy_food_csv_2018-04 -name food.csv | head -1)")" --dataset sr_legacy
+          python -m fitfood.importers.usda_importer csv --dir "$(dirname "$(find /tmp/usda/FoodData_Central_foundation_food_csv_2026-10-29 -name food.csv | head -1)")" --dataset foundation
+          python -m fitfood.importers.usda_importer csv --dir "$(dirname "$(find /tmp/usda/FoodData_Central_survey_food_csv_2024-10-31 -name food.csv | head -1)")" --dataset fndds
           python -m fitfood.cli duplicates
           python -m fitfood.cli recipes > /dev/null
           python -m fitfood.cli stats
