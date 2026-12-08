@@ -6,4 +6,8 @@ class AppConfig {
   static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
   static const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:8000');
   static const offlinePackSize = 3000;
+
+  /// No server configured → the app runs fully offline from the bundled food pack
+  /// (search, food details, portions, diary). AI camera and recipe saving need the server.
+  static bool get offlineOnly => supabaseUrl.isEmpty;
 }

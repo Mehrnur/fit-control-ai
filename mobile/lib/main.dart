@@ -13,7 +13,9 @@ import 'providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseAnonKey);
+  if (!AppConfig.offlineOnly) {
+    await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseAnonKey);
+  }
   runApp(const ProviderScope(child: FitControlApp()));
 }
 
@@ -23,7 +25,7 @@ class FitControlApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
         title: 'Fit Control AI',
         theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.green)),
-        home: StreamBuilder<AuthState>(
+        home: AppConfig.offlineOnly ? const HomeScreen() : StreamBuilder<AuthState>(
           stream: Supabase.instance.client.auth.onAuthStateChange,
           builder: (_, _) =>
               Supabase.instance.client.auth.currentSession == null ? const LoginScreen() : const HomeScreen(),
@@ -46,6 +48,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     // refresh offline pack + push unsynced diary entries in the background
     Future.microtask(() async {
       final repo = ref.read(repoProvider);
+      try { await repo.loadBundledPackIfEmpty(); } catch (_) {}
+      if (AppConfig.offlineOnly) return;
       try { await repo.syncOfflinePack(); } catch (_) {}
       try { await repo.syncDiary(); } catch (_) {}
     });

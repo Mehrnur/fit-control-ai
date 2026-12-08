@@ -91,7 +91,7 @@ class AppDatabase extends _$AppDatabase {
   int get schemaVersion => 1;
 
   /// Typo-tolerant multilingual search over the offline pack.
-  Future<List<OfflineHit>> searchOffline(String query, {int limit = 20, double minScore = 60, String? state}) async {
+  Future<List<OfflineHit>> searchOffline(String query, {int limit = 20, double minScore = 60, String? state, String? category}) async {
     final q = normalize(query);
     if (q.isEmpty) return [];
     final rows = await (select(aliases).join([innerJoin(foods, foods.id.equalsExp(aliases.foodId))])).get();
@@ -100,6 +100,7 @@ class AppDatabase extends _$AppDatabase {
     for (final r in rows) {
       final a = r.readTable(aliases);
       final f = r.readTable(foods);
+      if (category != null && f.category != category) continue;
       if (state == 'raw' && f.preparationState != 'raw') continue;
       if (state == 'cooked' && (f.preparationState == 'raw' || f.preparationState == null)) continue;
       final s = aliasScore(q, a.aliasNorm, a.weight, f.popularity);
@@ -110,6 +111,17 @@ class AppDatabase extends _$AppDatabase {
     }
     final ids = best.keys.toList()..sort((a, b) => best[b]!.compareTo(best[a]!));
     return [for (final id in ids.take(limit)) OfflineHit(byId[id]!, best[id]!)];
+  }
+
+  Future<int> foodCount() async {
+    final c = foods.id.count();
+    return (await (selectOnly(foods)..addColumns([c])).getSingle()).read(c) ?? 0;
+  }
+
+  Future<Map<String, int>> categoryCounts() async {
+    final c = foods.id.count();
+    final rows = await (selectOnly(foods)..addColumns([foods.category, c])..groupBy([foods.category])).get();
+    return {for (final r in rows) if (r.read(foods.category) != null) r.read(foods.category)!: r.read(c) ?? 0};
   }
 
   Future<List<Portion>> portionsFor(String foodId) =>

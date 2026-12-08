@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart' as s3;
 
@@ -21,7 +23,7 @@ class FoodRepository {
       final r = await api.get('/api/foods/search', {'q': q, 'category': category, 'state': state});
       return [for (final j in r['items'] as List) m.FoodSummary.fromJson(j as Map<String, dynamic>)];
     } catch (_) {
-      final hits = await db.searchOffline(q, state: state);
+      final hits = await db.searchOffline(q, state: state, category: category);
       return [for (final h in hits) _fromLocal(h.food)];
     }
   }
@@ -46,14 +48,39 @@ class FoodRepository {
     }
   }
 
-  Future<List<Map<String, dynamic>>> categories() async =>
-      List<Map<String, dynamic>>.from(await api.get('/api/food-categories') as List);
+  Future<List<Map<String, dynamic>>> categories() async {
+    try {
+      return List<Map<String, dynamic>>.from(await api.get('/api/food-categories') as List);
+    } catch (_) {
+      final counts = await db.categoryCounts();
+      final all = jsonDecode(await rootBundle.loadString('assets/categories.json')) as List;
+      return [
+        for (final c in all.cast<Map<String, dynamic>>())
+          if ((counts[c['code']] ?? 0) > 0) {...c, 'food_count': counts[c['code']]}
+      ];
+    }
+  }
+
+  /// First launch: load the food pack shipped inside the app, so search works with no server.
+  Future<int> loadBundledPackIfEmpty() async {
+    if (await db.foodCount() > 0) return 0;
+    final data = await rootBundle.load('assets/offline_pack.sqlite');
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/bundled_pack.sqlite')
+      ..writeAsBytesSync(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+    return loadPackFile(file);
+  }
 
   /// Download the offline pack (SQLite produced by the backend) and load it into Drift.
   Future<int> syncOfflinePack() async {
     final bytes = await api.download('/api/foods/offline-pack', {'top_n': '${AppConfig.offlinePackSize}'});
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/offline_pack.sqlite')..writeAsBytesSync(bytes);
+    return loadPackFile(file);
+  }
+
+  /// Replace the local food copy with a pack file (keeps favourites / recent).
+  Future<int> loadPackFile(File file) async {
     final src = s3.sqlite3.open(file.path, mode: s3.OpenMode.readOnly);
     try {
       final foods = src.select('SELECT * FROM foods');

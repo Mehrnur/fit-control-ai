@@ -1,0 +1,22 @@
+[
+  {"code":"fruits","name_uz":"Mevalar","name_ru":"Фрукты","name_en":"Fruits","sort_order":1},
+  {"code":"vegetables","name_uz":"Sabzavotlar","name_ru":"Овощи","name_en":"Vegetables","sort_order":2},
+  {"code":"meat","name_uz":"Go‘sht","name_ru":"Мясо","name_en":"Meat","sort_order":3},
+  {"code":"poultry","name_uz":"Parranda","name_ru":"Птица","name_en":"Poultry","sort_order":4},
+  {"code":"fish","name_uz":"Baliq","name_ru":"Рыба","name_en":"Fish","sort_order":5},
+  {"code":"seafood","name_uz":"Dengiz mahsulotlari","name_ru":"Морепродукты","name_en":"Seafood","sort_order":6},
+  {"code":"dairy","name_uz":"Sut mahsulotlari","name_ru":"Молочные продукты","name_en":"Dairy","sort_order":7},
+  {"code":"eggs","name_uz":"Tuxum","name_ru":"Яйца","name_en":"Eggs","sort_order":8},
+  {"code":"grains","name_uz":"Don mahsulotlari","name_ru":"Зерновые","name_en":"Grains","sort_order":9},
+  {"code":"bread","name_uz":"Non mahsulotlari","name_ru":"Хлебобулочные изделия","name_en":"Bread","sort_order":10},
+  {"code":"legumes","name_uz":"Dukkaklilar","name_ru":"Бобовые","name_en":"Legumes","sort_order":11},
+  {"code":"nuts","name_uz":"Yong‘oqlar","name_ru":"Орехи","name_en":"Nuts","sort_order":12},
+  {"code":"oils","name_uz":"Yog‘lar","name_ru":"Масла и жиры","name_en":"Oils","sort_order":13},
+  {"code":"drinks","name_uz":"Ichimliklar","name_ru":"Напитки","name_en":"Drinks","sort_order":14},
+  {"code":"sweets","name_uz":"Shirinliklar","name_ru":"Сладости","name_en":"Sweets","sort_order":15},
+  {"code":"spices","name_uz":"Ziravorlar","name_ru":"Специи","name_en":"Spices","sort_order":16},
+  {"code":"uzbek_foods","name_uz":"O‘zbek taomlari","name_ru":"Узбекские блюда","name_en":"Uzbek Foods","sort_order":17},
+  {"code":"international_foods","name_uz":"Xalqaro taomlar","name_ru":"Блюда мировой кухни","name_en":"International Foods","sort_order":18},
+  {"code":"packaged_products","name_uz":"Qadoqlangan mahsulotlar","name_ru":"Упакованные продукты","name_en":"Packaged Products","sort_order":19},
+  {"code":"fast_food","name_uz":"Fast food","name_ru":"Фастфуд","name_en":"Fast Food","sort_order":20}
+]
