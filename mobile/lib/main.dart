@@ -2,13 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'app_state.dart';
 import 'core/config.dart';
+import 'core/reminders.dart';
 import 'features/ai/ai_camera_screen.dart';
 import 'features/auth/login_screen.dart';
-import 'features/categories/categories_screen.dart';
-import 'features/diary/diary_screen.dart';
-import 'features/recipes/recipe_builder_screen.dart';
-import 'features/search/search_screen.dart';
+import 'features/products/products_screen.dart';
+import 'features/profile/profile_screen.dart';
+import 'features/sport/sport_screen.dart';
+import 'features/today/today_screen.dart';
+import 'features/ui.dart';
+import 'features/water/water_screen.dart';
 import 'providers.dart';
 
 Future<void> main() async {
@@ -24,63 +28,74 @@ class FitControlApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
         title: 'Fit Control AI',
-        theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.green)),
-        home: AppConfig.offlineOnly ? const HomeScreen() : StreamBuilder<AuthState>(
+        debugShowCheckedModeBanner: false,
+        theme: appTheme(),
+        home: AppConfig.offlineOnly ? const StartGate() : StreamBuilder<AuthState>(
           stream: Supabase.instance.client.auth.onAuthStateChange,
           builder: (_, _) =>
-              Supabase.instance.client.auth.currentSession == null ? const LoginScreen() : const HomeScreen(),
+              Supabase.instance.client.auth.currentSession == null ? const LoginScreen() : const StartGate(),
         ),
       );
 }
 
-class HomeScreen extends ConsumerStatefulWidget {
-  const HomeScreen({super.key});
+/// First launch → profile (height, weight, goal); afterwards → the 5 sections.
+class StartGate extends ConsumerWidget {
+  const StartGate({super.key});
   @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+  Widget build(BuildContext context, WidgetRef ref) => ref.watch(profileProvider).when(
+        loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+        error: (e, _) => Scaffold(body: Center(child: Text('Xatolik: $e'))),
+        data: (p) => p == null ? const ProfileScreen(firstRun: true) : const HomeShell(),
+      );
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  int _tab = 0;
+class HomeShell extends ConsumerStatefulWidget {
+  const HomeShell({super.key});
+  @override
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
 
+class _HomeShellState extends ConsumerState<HomeShell> {
   @override
   void initState() {
     super.initState();
-    // refresh offline pack + push unsynced diary entries in the background
     Future.microtask(() async {
       final repo = ref.read(repoProvider);
+      final db = ref.read(databaseProvider);
       try { await repo.loadBundledPackIfEmpty(); } catch (_) {}
+      bump(ref);
+      // reminders: ask once, then (re)plan from saved settings
+      try {
+        await Reminders.instance.init();
+        if (await db.getValue('notif_asked') == null) {
+          await Reminders.instance.requestPermission();
+          await db.setValue('notif_asked', '1');
+        }
+        await Reminders.instance.scheduleWater(on: await db.getValue('water_reminders') != '0');
+        await rescheduleHabits(db, await ref.read(habitBookProvider.future));
+      } catch (_) {}
       if (AppConfig.offlineOnly) return;
       try { await repo.syncOfflinePack(); } catch (_) {}
       try { await repo.syncDiary(); } catch (_) {}
     });
   }
 
+  static const _pages = [TodayScreen(), ProductsScreen(), WaterScreen(), SportScreen(), AiCameraScreen()];
+
   @override
   Widget build(BuildContext context) {
-    final pages = [const DiaryScreen(), const CategoriesScreen(), const AiCameraScreen()];
+    final tab = ref.watch(tabProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Fit Control AI'), actions: [
-        IconButton(icon: const Icon(Icons.search),
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SearchScreen()))),
-        IconButton(icon: const Icon(Icons.restaurant_menu),
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RecipeBuilderScreen()))),
-        PopupMenuButton<String>(
-          onSelected: (l) => ref.read(langProvider.notifier).state = l,
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: 'uz', child: Text('O‘zbekcha')),
-            PopupMenuItem(value: 'ru', child: Text('Русский')),
-            PopupMenuItem(value: 'en', child: Text('English')),
-          ],
-        ),
-      ]),
-      body: pages[_tab],
+      body: IndexedStack(index: tab, children: _pages),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        selectedIndex: tab,
+        onDestinationSelected: (i) => ref.read(tabProvider.notifier).state = i,
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.book), label: 'Kundalik'),
-          NavigationDestination(icon: Icon(Icons.category), label: 'Kategoriyalar'),
-          NavigationDestination(icon: Icon(Icons.camera_alt), label: 'AI kamera'),
+          NavigationDestination(icon: Icon(Icons.local_fire_department_outlined), selectedIcon: Icon(Icons.local_fire_department), label: 'Kkal'),
+          NavigationDestination(icon: Icon(Icons.search), label: 'Mahsulot'),
+          NavigationDestination(icon: Icon(Icons.water_drop_outlined), selectedIcon: Icon(Icons.water_drop), label: 'Suv'),
+          NavigationDestination(icon: Icon(Icons.directions_run), label: 'Sport'),
+          NavigationDestination(icon: Icon(Icons.photo_camera_outlined), selectedIcon: Icon(Icons.photo_camera), label: 'Kamera'),
         ],
       ),
     );

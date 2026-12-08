@@ -75,3 +75,13 @@ def test_diary_idempotent_sync_recent_favorites(imported):
 def test_health(imported):
     r = client.get("/health")
     assert r.status_code == 200 and r.json()["db"] == "ok"
+
+
+def test_diary_delete_by_client_id(imported):
+    fid = client.get("/api/foods/search", params={"q": "apple"}).json()["items"][0]["id"]
+    cid = "11111111-2222-4333-8444-555555555555"
+    r = client.post("/api/diary", json={"client_id": cid, "food_id": fid, "quantity": 100, "unit": "g", "meal": "lunch"}, headers=UID)
+    assert r.status_code == 201
+    assert client.delete(f"/api/diary/{cid}", headers=UID).status_code == 204
+    day = client.get("/api/diary", params={"date": "2000-01-01"}, headers=UID)
+    assert day.status_code == 200

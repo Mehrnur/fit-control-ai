@@ -55,6 +55,12 @@ class ApiClient {
     return _decode(r);
   }
 
+  Future<void> delete(String path) async {
+    _requireServer();
+    final r = await _http.delete(_u(path), headers: _headers).timeout(const Duration(seconds: 15));
+    if (r.statusCode >= 300) throw ApiException(r.statusCode, r.body);
+  }
+
   Future<Uint8List> download(String path, [Map<String, String?>? q]) async {
     _requireServer();
     final r = await _http.get(_u(path, q), headers: _headers).timeout(const Duration(minutes: 2));

@@ -1,11 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app_state.dart';
 import '../../data/models.dart';
 import '../../providers.dart';
 import '../common.dart';
+import '../ui.dart';
+import 'portion_picker.dart';
 
-/// Food details: nutrients per 100 g, quantity + measure picker, add to diary, favourite.
+/// Food page: values per 100 g, favourite, other cooking states, and amount → add to a meal.
 class FoodDetailScreen extends ConsumerStatefulWidget {
   const FoodDetailScreen({super.key, required this.foodId});
   final String foodId;
@@ -15,9 +18,6 @@ class FoodDetailScreen extends ConsumerStatefulWidget {
 
 class _FoodDetailScreenState extends ConsumerState<FoodDetailScreen> {
   Map<String, dynamic>? _food;
-  List<Portion> _portions = [];
-  String _measure = 'g'; // 'g' or a portion id
-  final _qty = TextEditingController(text: '100');
   bool _fav = false;
   String? _error;
 
@@ -29,104 +29,69 @@ class _FoodDetailScreenState extends ConsumerState<FoodDetailScreen> {
 
   Future<void> _load() async {
     try {
-      final f = await ref.read(repoProvider).detail(widget.foodId);
-      final ps = [for (final p in (f['portions'] as List? ?? [])) Portion.fromJson(Map<String, dynamic>.from(p as Map))];
-      final def = ps.where((p) => p.isDefault).firstOrNull;
-      setState(() {
-        _food = f;
-        _portions = ps;
-        if (def != null) { _measure = def.id; _qty.text = '1'; }
-      });
-    } catch (e) {
-      setState(() => _error = '$e');
-    }
-  }
-
-  double? get _grams {
-    final q = double.tryParse(_qty.text.replaceAll(',', '.'));
-    if (q == null || q <= 0) return null;
-    try {
-      return _measure == 'g' ? q : gramsFor(q, '', _portions, portionId: _measure);
-    } on PortionException {
-      return null;
+      final repo = ref.read(repoProvider);
+      final f = await repo.detail(widget.foodId);
+      final fav = await repo.isFavorite(widget.foodId);
+      if (mounted) setState(() { _food = f; _fav = fav; });
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Mahsulotni ochib bo‘lmadi');
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(langProvider);
     if (_error != null) return Scaffold(appBar: AppBar(), body: Center(child: Text(_error!)));
     if (_food == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     final f = FoodSummary.fromJson(_food!);
-    final grams = _grams;
-    final n = grams == null ? null : scaleNutrients(f, grams);
-    final sel = _portions.where((p) => p.id == _measure).firstOrNull;
+    final per = f.isLiquid ? '100 ml' : '100 g';
+    final variants = [
+      ...?(_food!['variants'] as List?),
+      ...?(_food!['preparation_variants'] as List?),
+    ].cast<Map>().where((v) => v['id'] != f.id).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(f.displayName(lang)), actions: [
+      appBar: AppBar(title: const Text('Mahsulot'), actions: [
         IconButton(
-          icon: Icon(_fav ? Icons.favorite : Icons.favorite_border),
-          onPressed: () async { setState(() => _fav = !_fav); await ref.read(repoProvider).toggleFavorite(_food!, _fav); },
+          tooltip: _fav ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo‘shish',
+          icon: Icon(_fav ? Icons.favorite : Icons.favorite_border, color: _fav ? Colors.red : null),
+          onPressed: () async {
+            setState(() => _fav = !_fav);
+            await ref.read(repoProvider).toggleFavorite(_food!, _fav);
+            bump(ref);
+          },
         ),
       ]),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
+        Text(f.displayName('uz'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+        if (f.nameRu != null || f.nameEn != f.nameUz) Muted([?f.nameRu, f.nameEn].join(' · ')),
+        const SizedBox(height: 8),
         Row(children: [
           QualityBadge(f.dataQuality),
           const SizedBox(width: 8),
-          Expanded(child: Text('Manba: ${_food!['source_name'] ?? f.source ?? '—'}', style: Theme.of(context).textTheme.bodySmall)),
+          Expanded(child: Muted('Manba: ${_food!['source_name'] ?? f.source ?? '—'}', size: 12)),
         ]),
-        if (_food!['offline'] == true) const Text('Offline rejim: lokal ma’lumot', style: TextStyle(color: Colors.orange)),
         const SizedBox(height: 12),
-        Text('100 ${f.isLiquid ? 'ml' : 'g'} uchun', style: Theme.of(context).textTheme.titleMedium),
-        _row('Kaloriya', fmt(f.caloriesKcal, digits: 0, unit: ' kkal')),
-        _row('Oqsil', fmt(f.proteinG, unit: ' g')),
-        _row('Yog‘', fmt(f.fatG, unit: ' g')),
-        _row('Uglevod', fmt(f.carbohydrateG, unit: ' g')),
-        _row('Kletchatka', fmt(f.fiberG, unit: ' g')),
-        const Divider(height: 32),
-        Row(children: [
-          SizedBox(width: 90, child: TextField(controller: _qty, keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              onChanged: (_) => setState(() {}), decoration: const InputDecoration(labelText: 'Miqdor'))),
-          const SizedBox(width: 12),
-          Expanded(
-            child: DropdownButton<String>(
-              isExpanded: true,
-              value: _measure,
-              items: [
-                const DropdownMenuItem(value: 'g', child: Text('gramm')),
-                for (final p in _portions)
-                  DropdownMenuItem(value: p.id, child: Text('${p.label(lang)} — ${p.gramsPerOne.toStringAsFixed(0)} g${p.isEstimated ? ' (taxminiy)' : ''}')),
-              ],
-              onChanged: (v) => setState(() => _measure = v ?? 'g'),
-            ),
-          ),
-        ]),
-        const SizedBox(height: 8),
-        if (n != null) ...[
-          Text('${grams!.toStringAsFixed(0)} g: ${fmt(n['calories_kcal'], digits: 0)} kkal · '
-              'O ${fmt(n['protein_g'])} g · Y ${fmt(n['fat_g'])} g · U ${fmt(n['carbohydrate_g'])} g'),
-          if (sel?.isEstimated == true) const Text('O‘lchov og‘irligi taxminiy', style: TextStyle(color: Colors.orange)),
-        ],
-        const SizedBox(height: 16),
-        FilledButton.icon(
-          icon: const Icon(Icons.add),
-          label: const Text('Kundalikka qo‘shish'),
-          onPressed: grams == null
-              ? null
-              : () async {
-                  await ref.read(repoProvider).addToDiary(
-                      food: _food!, quantity: double.parse(_qty.text.replaceAll(',', '.')),
-                      unit: sel?.unit ?? 'g', grams: grams, portionId: sel?.id);
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Kundalikka qo‘shildi')));
-                  }
-                },
-        ),
-        if ((_food!['preparation_variants'] as List?)?.isNotEmpty == true) ...[
-          const Divider(height: 32),
-          Text('Boshqa tayyorlanish holatlari', style: Theme.of(context).textTheme.titleMedium),
-          for (final v in _food!['preparation_variants'] as List)
+        AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Muted('$per uchun'),
+          const SizedBox(height: 8),
+          Row(children: [
+            _v(fmt(f.caloriesKcal, digits: 0), 'kkal', AppColors.green),
+            _v(fmt(f.proteinG), 'oqsil, g', AppColors.ink),
+            _v(fmt(f.fatG), 'yog‘, g', AppColors.ink),
+            _v(fmt(f.carbohydrateG), 'uglevod, g', AppColors.ink),
+          ]),
+          if (f.fiberG != null) Padding(padding: const EdgeInsets.only(top: 8), child: Muted('Kletchatka: ${fmt(f.fiberG)} g')),
+        ])),
+        const SizedBox(height: 12),
+        PortionPicker(foodId: f.id, onAdded: () {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Kundalikka qo‘shildi')));
+        }),
+        if (variants.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          const CardTitle('Boshqa turlari'),
+          const SizedBox(height: 6),
+          for (final v in variants)
             ListTile(
-              dense: true,
+              contentPadding: EdgeInsets.zero,
               title: Text((v['name_uz'] ?? v['name_en']) as String),
               trailing: Text('${fmt((v['calories_kcal'] as num?)?.toDouble(), digits: 0)} kkal'),
               onTap: () => Navigator.pushReplacement(context,
@@ -137,8 +102,8 @@ class _FoodDetailScreenState extends ConsumerState<FoodDetailScreen> {
     );
   }
 
-  Widget _row(String k, String v) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
-        child: Row(children: [Expanded(child: Text(k)), Text(v)]),
-      );
+  Widget _v(String v, String label, Color c) => Expanded(child: Column(children: [
+        Text(v, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: c)),
+        Muted(label, size: 12),
+      ]));
 }

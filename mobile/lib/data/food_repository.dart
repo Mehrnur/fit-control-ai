@@ -9,6 +9,7 @@ import 'package:sqlite3/sqlite3.dart' as s3;
 
 import '../core/api_client.dart';
 import '../core/config.dart';
+import '../core/normalize.dart';
 import 'local/database.dart';
 import 'models.dart' as m;
 
@@ -21,7 +22,11 @@ class FoodRepository {
   Future<List<m.FoodSummary>> search(String q, {String? category, String? state}) async {
     try {
       final r = await api.get('/api/foods/search', {'q': q, 'category': category, 'state': state});
-      return [for (final j in r['items'] as List) m.FoodSummary.fromJson(j as Map<String, dynamic>)];
+      final mine = category != null ? <OfflineHit>[] : await db.searchOffline(q, category: 'user', limit: 5);
+      return [
+        for (final h in mine) _fromLocal(h.food),
+        for (final j in r['items'] as List) m.FoodSummary.fromJson(j as Map<String, dynamic>),
+      ];
     } catch (_) {
       final hits = await db.searchOffline(q, state: state, category: category);
       return [for (final h in hits) _fromLocal(h.food)];
@@ -95,12 +100,14 @@ class FoodRepository {
       // keep user state (favourites / recent) across refreshes
       final keep = {for (final f in await db.select(db.foods).get()) f.id: f};
       await db.transaction(() async {
-        await db.delete(db.aliases).go();
+        // the user's own foods live only on this phone: never touched by a refresh
+        final mine = [for (final f in keep.values) if (f.category == 'user') f.id];
+        await (db.delete(db.aliases)..where((a) => a.foodId.isNotIn(mine))).go();
         await db.delete(db.portions).go();
         // drop foods that left the catalog, unless the user used or starred them
         final ids = {for (final r in foods) r['id'] as String};
         await (db.delete(db.foods)
-              ..where((f) => f.id.isNotIn(ids) & f.isFavorite.equals(false) & f.lastUsedAt.isNull()))
+              ..where((f) => f.id.isNotIn(ids) & (f.category.isNull() | f.category.equals('user').not()) & f.isFavorite.equals(false) & f.lastUsedAt.isNull()))
             .go();
         await db.batch((b) {
           b.insertAllOnConflictUpdate(db.foods, [
@@ -152,10 +159,60 @@ class FoodRepository {
         fatG: Value(f.fatG), carbohydrateG: Value(f.carbohydrateG), fiberG: Value(f.fiberG),
         dataQuality: Value(f.dataQuality), source: Value(f.source), lastUsedAt: Value(DateTime.now())));
     await db.into(db.diaryEntries).insert(DiaryEntriesCompanion.insert(
-        id: id, foodId: f.id, foodName: f.displayName('uz'), eatenAt: DateTime.now(), meal: Value(meal),
+        id: id, foodId: f.id, foodName: f.displayName('uz'), eatenAt: DateTime.now(), meal: Value(meal ?? 'snack'), synced: Value(f.category == 'user'),
         quantity: quantity, unit: unit, grams: grams, caloriesKcal: Value(n['calories_kcal']),
         proteinG: Value(n['protein_g']), fatG: Value(n['fat_g']), carbohydrateG: Value(n['carbohydrate_g'])));
     await syncDiary();
+  }
+
+  /// Entries the server already saved (AI camera): mirror them locally, already synced.
+  Future<void> mirrorServerEntries(List<Map<String, dynamic>> saved, String? meal) async {
+    for (final e in saved) {
+      final food = await detail(e['food_id'] as String);
+      final f = m.FoodSummary.fromJson(food);
+      final grams = (e['grams'] as num).toDouble();
+      final n = m.scaleNutrients(f, grams);
+      await db.into(db.foods).insertOnConflictUpdate(FoodsCompanion.insert(
+          id: f.id, nameEn: f.nameEn, nameUz: Value(f.nameUz), nameRu: Value(f.nameRu), category: Value(f.category),
+          caloriesKcal: Value(f.caloriesKcal), proteinG: Value(f.proteinG), fatG: Value(f.fatG),
+          carbohydrateG: Value(f.carbohydrateG), dataQuality: Value(f.dataQuality), lastUsedAt: Value(DateTime.now())));
+      await db.into(db.diaryEntries).insertOnConflictUpdate(DiaryEntriesCompanion.insert(
+          id: e['diary_entry_id'] as String, foodId: f.id, foodName: f.displayName('uz'), eatenAt: DateTime.now(),
+          meal: Value(meal ?? 'snack'), quantity: grams, unit: 'g', grams: grams,
+          caloriesKcal: Value(n['calories_kcal']), proteinG: Value(n['protein_g']), fatG: Value(n['fat_g']),
+          carbohydrateG: Value(n['carbohydrate_g']), synced: const Value(true)));
+    }
+  }
+
+  /// The user's own food (per 100 g), stored on this phone. Quality D: user-entered, not verified.
+  Future<String> addUserFood({required String name, required double kcal, double? protein, double? fat, double? carbs,
+      bool liquid = false}) async {
+    final id = _uuid();
+    await db.into(db.foods).insert(FoodsCompanion.insert(
+        id: id, nameEn: name, nameUz: Value(name), category: const Value('user'), caloriesKcal: Value(kcal),
+        proteinG: Value(protein), fatG: Value(fat), carbohydrateG: Value(carbs), dataQuality: const Value('D'),
+        source: const Value('Foydalanuvchi'), isLiquid: Value(liquid), popularity: const Value(50)));
+    await db.into(db.aliases).insert(
+        AliasesCompanion.insert(foodId: id, alias: name, lang: 'uz', aliasNorm: normalize(name), weight: const Value(1.2)));
+    return id;
+  }
+
+  Future<List<m.FoodSummary>> userFoods() async => [
+        for (final f in await (db.select(db.foods)..where((t) => t.category.equals('user'))).get()) _fromLocal(f)
+      ];
+
+  Future<List<m.FoodSummary>> favorites() async => [for (final f in await db.favorites()) _fromLocal(f)];
+  Future<List<m.FoodSummary>> recent() async => [for (final f in await db.recent()) _fromLocal(f)];
+  Future<List<m.FoodSummary>> inCategory(String c) async => [for (final f in await db.foodsInCategory(c)) _fromLocal(f)];
+
+  Future<bool> isFavorite(String id) async =>
+      (await (db.select(db.foods)..where((t) => t.id.equals(id))).getSingleOrNull())?.isFavorite ?? false;
+
+  Future<void> deleteDiary(String id) async {
+    await (db.delete(db.diaryEntries)..where((d) => d.id.equals(id))).go();
+    try {
+      await api.delete('/api/diary/$id');
+    } catch (_) {}
   }
 
   Future<int> syncDiary() async {

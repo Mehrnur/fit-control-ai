@@ -1,0 +1,112 @@
+{
+ "source": "«Ongli ozish» loyihasi · Doctor Feruz",
+ "daily": [
+  {
+   "id": "wake",
+   "name": "Bir vaqtda uyg‘onish",
+   "time": "07:00"
+  },
+  {
+   "id": "meals_on_time",
+   "name": "Nonushta, tushlik va kechki ovqatni o‘z vaqtida qilish",
+   "time": null
+  },
+  {
+   "id": "water",
+   "name": "Kun davomida yetarlicha suv ichish (kamida 6 stakan)",
+   "time": null
+  },
+  {
+   "id": "herbal",
+   "name": "Karkade, zirk (barbaris), dolchindan ichimlik tayyorlab ichish",
+   "time": "10:00"
+  },
+  {
+   "id": "ginger",
+   "name": "Zanjabil (quruq maydalangan) tushlikkacha 0,5–1 choy qoshiq",
+   "time": "12:00"
+  },
+  {
+   "id": "morning_ex",
+   "name": "Nonushtagacha yengil mashqlar (15–20 daqiqa)",
+   "time": "07:15"
+  },
+  {
+   "id": "household",
+   "name": "Kun davomida maishiy harakatlarni ko‘paytirish",
+   "time": "16:00"
+  },
+  {
+   "id": "low_density",
+   "name": "Kaloriya zichligi past mahsulotlar ulushini ko‘paytirish",
+   "time": null
+  },
+  {
+   "id": "water_rich",
+   "name": "Suvga boy yeguliklar ulushini ko‘paytirish",
+   "time": null
+  },
+  {
+   "id": "less_fat",
+   "name": "Yog‘li yegulik va mahsulotlar iste’molini kamaytirish",
+   "time": null
+  },
+  {
+   "id": "little_oil",
+   "name": "Ovqatni ozgina yog‘ bilan pishirish",
+   "time": null
+  },
+  {
+   "id": "remove_fat",
+   "name": "Ovqat yog‘li bo‘lsa, yog‘ini olib tashlab iste’mol qilish",
+   "time": null
+  },
+  {
+   "id": "turmeric",
+   "name": "Kurkuma kechki ovqatda yoki uyqugacha 0,5–1 choy qoshiq",
+   "time": "19:30"
+  },
+  {
+   "id": "sleep",
+   "name": "Yetarlicha uxlash (6–9 soat)",
+   "time": "22:30"
+  },
+  {
+   "id": "big_breakfast",
+   "name": "Kunlik asosiy kaloriyani nonushtada olish",
+   "time": null
+  },
+  {
+   "id": "stop",
+   "name": "Har bir yegulikdan oldin “STOP” deb, foydasi haqida o‘ylash",
+   "time": null
+  }
+ ],
+ "before_meal": [
+  "Jismoniy mashq (agar kerak bo‘lsa) qilib oling",
+  "Suv iching — 2 stakan (500 ml)",
+  "Sirka iching — 1 osh qoshiq",
+  "Meva yeb oling — 1–2 ta",
+  "Salat yeb oling — 200–300 gramm",
+  "Ovqatlanish joyida bo‘ling",
+  "Chalg‘itadiganlardan xalos bo‘ling",
+  "Shirinliklarni (agar yegingiz kelsa) taomlanishgacha yeb oling"
+ ],
+ "during_meal": [
+  "Uzoq chaynashga harakat qiling",
+  "20 daqiqa qoidasiga amal qiling",
+  "Ko‘katlar qo‘shib yeng",
+  "Kepakli non yeng (agar taomga qo‘shib yesangiz)",
+  "Chaynayotganda fikringiz og‘zingizda bo‘lsin",
+  "Taomni qalampir, murch va ziravorlar bilan yeyishga harakat qiling",
+  "Tamaddiga yemoqchi bo‘lganingizni yeb oling",
+  "Taomdan to‘liq maza olishga harakat qiling"
+ ],
+ "after_meal": [
+  "Keyingi asosiy taomlanish vaqtini kuting",
+  "Tamaddi qilmang",
+  "Meva va shirinlik yemang",
+  "Kechki taomdan 30–60 daqiqa o‘tib intensiv piyoda yuring",
+  "Maishiy harakatlarni ko‘paytiring"
+ ]
+}

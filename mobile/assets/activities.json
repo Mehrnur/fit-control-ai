@@ -1,0 +1,299 @@
+{
+"source": "2024 Adult Compendium of Physical Activities (pacompendium.com), «Ongli ozish» loyihasi tarjimasi",
+"activities": [
+{
+"code": "07030",
+"met": 1.0,
+"name": "Uxlash",
+"id": 1
+},
+{
+"code": "07020",
+"met": 1.0,
+"name": "O‘tirib televizor ko‘rish, musiqa eshitish, tinch o‘tirish",
+"id": 2
+},
+{
+"code": "11770",
+"met": 1.3,
+"name": "Kompyuterda yozish",
+"id": 3
+},
+{
+"code": "11791",
+"met": 2.0,
+"name": "Ishga piyoda borish sekinlik bilan 5,5 km/soat",
+"id": 4
+},
+{
+"code": "17349",
+"met": 3.0,
+"name": "Yugurish yo‘lakchasida yurish 3-4 km/soat",
+"id": 5
+},
+{
+"code": "12026",
+"met": 3.3,
+"name": "Sekin yurish 4-6 km/soat",
+"id": 6
+},
+{
+"code": "05010",
+"met": 3.3,
+"name": "Uylarni polini tozalash",
+"id": 7
+},
+{
+"code": "05022",
+"met": 3.3,
+"name": "Derazalarni artish yoki yuvish",
+"id": 8
+},
+{
+"code": "05035",
+"met": 3.3,
+"name": "Oshxonadagi ishlar (ovqat pishirish, idishlarni yuvish)",
+"id": 9
+},
+{
+"code": "05130",
+"met": 3.5,
+"name": "Hammom va pollarni yuvish yengil harakatlar bilan",
+"id": 10
+},
+{
+"code": "05175",
+"met": 3.5,
+"name": "Shunchaki bolalar bilan sayr qilish",
+"id": 11
+},
+{
+"code": "01018",
+"met": 3.5,
+"name": "Velosiped haydash 8,8 km/soat",
+"id": 12
+},
+{
+"code": "02022",
+"met": 3.8,
+"name": "Jismoniy mashqlar o‘rtacha harakatlar bilan",
+"id": 13
+},
+{
+"code": "01214",
+"met": 4.0,
+"name": "Statsionar velosipedni haydash 50 watt",
+"id": 14
+},
+{
+"code": "05024",
+"met": 4.5,
+"name": "Umumiy uyni supurish, artish, sekinlik bilan",
+"id": 15
+},
+{
+"code": "03025",
+"met": 4.5,
+"name": "Milliy raqslar",
+"id": 16
+},
+{
+"code": "11793",
+"met": 4.8,
+"name": "Ishga piyoda tezlik bilan borish, dam olishlarsiz 6,2 km/soat",
+"id": 17
+},
+{
+"code": "17200",
+"met": 4.8,
+"name": "Yurish 5,5-6,5 km/soat",
+"id": 18
+},
+{
+"code": "17358",
+"met": 4.8,
+"name": "Yugurish yo‘lakchasida yurish 5,5-6 km/soat",
+"id": 19
+},
+{
+"code": "12025",
+"met": 4.8,
+"name": "Bir joyda yugurish",
+"id": 20
+},
+{
+"code": "02005",
+"met": 4.8,
+"name": "Aerobika raqslari",
+"id": 21
+},
+{
+"code": "17220",
+"met": 5.5,
+"name": "Yurish 6,5-7 km/soat",
+"id": 22
+},
+{
+"code": "02315",
+"met": 5.5,
+"name": "Zumba mashqlari uy sharoitida",
+"id": 23
+},
+{
+"code": "01019",
+"met": 5.8,
+"name": "Velosiped haydash 15,4 km/soat",
+"id": 24
+},
+{
+"code": "17361",
+"met": 5.8,
+"name": "Yugurish yo‘lakchasida yurish 6,5-7 km/soat",
+"id": 25
+},
+{
+"code": "18240",
+"met": 5.8,
+"name": "Oddiy harakatlar bilan suzish",
+"id": 26
+},
+{
+"code": "05180",
+"met": 5.8,
+"name": "Bolalar bilan sayr qilib turli xil harakatlarni bajarish",
+"id": 27
+},
+{
+"code": "01220",
+"met": 6.0,
+"name": "Statsionar velosipedni haydash 90-100 watt",
+"id": 28
+},
+{
+"code": "02310",
+"met": 6.5,
+"name": "Zumba mashqlari guruh bilan",
+"id": 29
+},
+{
+"code": "05132",
+"met": 6.5,
+"name": "Hammom va pollarni tezlik bilan tozalash",
+"id": 30
+},
+{
+"code": "12028",
+"met": 6.5,
+"name": "Yugurish 6-6,5 km/soat",
+"id": 31
+},
+{
+"code": "02057",
+"met": 6.5,
+"name": "Tana vazniga qarshi mashqlar (itarish, tortish)",
+"id": 32
+},
+{
+"code": "17131",
+"met": 6.8,
+"name": "Zinadan chiqib tushish, oddiy harakatlar bilan",
+"id": 33
+},
+{
+"code": "01020",
+"met": 6.8,
+"name": "Velosiped haydash 19,4 km/soat",
+"id": 34
+},
+{
+"code": "01200",
+"met": 6.8,
+"name": "Statsionar velosipedni haydash 101-125 watt",
+"id": 35
+},
+{
+"code": "02210",
+"met": 7.0,
+"name": "Jismoniy mashqlar o‘rta intensivlik bilan",
+"id": 36
+},
+{
+"code": "02000",
+"met": 7.3,
+"name": "Aerobika mashqlari",
+"id": 37
+},
+{
+"code": "02020",
+"met": 7.5,
+"name": "Jismoniy mashqlar kuchli harakatlar bilan",
+"id": 38
+},
+{
+"code": "02004",
+"met": 7.8,
+"name": "Tayoq bilan yurish (Skandinavcha yurish)",
+"id": 39
+},
+{
+"code": "02006",
+"met": 8.0,
+"name": "Aerobika raqslari yuqori temp bilan",
+"id": 40
+},
+{
+"code": "15552",
+"met": 8.3,
+"name": "Arqonda sakrash daqiqasiga 100 ta, 2 ta oyoq bilan",
+"id": 41
+},
+{
+"code": "12030",
+"met": 8.5,
+"name": "Yugurish 8-8,5 km/soat",
+"id": 42
+},
+{
+"code": "18230",
+"met": 9.8,
+"name": "Intensiv suzish",
+"id": 43
+},
+{
+"code": "01232",
+"met": 10.3,
+"name": "Statsionar velosipedni haydash 151-199 watt",
+"id": 44
+},
+{
+"code": "02214",
+"met": 11.0,
+"name": "Jismoniy mashqlar yuqori intensivlik bilan",
+"id": 45
+},
+{
+"code": "15552",
+"met": 11.8,
+"name": "Arqonda sakrash daqiqasiga 100-120 ta",
+"id": 46
+},
+{
+"code": "12080",
+"met": 11.8,
+"name": "Yugurish 12 km/soat",
+"id": 47
+},
+{
+"code": "15550",
+"met": 12.3,
+"name": "Arqonda sakrash daqiqasiga 120-160 ta",
+"id": 48
+},
+{
+"code": "12135",
+"met": 23.0,
+"name": "Tez yugurish 22,2 km/soat",
+"id": 49
+}
+]
+}

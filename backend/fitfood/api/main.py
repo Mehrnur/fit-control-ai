@@ -483,6 +483,12 @@ def add_diary(body: DiaryIn, conn=Depends(db), user=Depends(require_user)):
     return {"id": str(row["id"]), "grams": grams, **n}
 
 
+@app.delete("/api/diary/{entry_id}", status_code=204)
+def delete_diary(entry_id: uuid.UUID, conn=Depends(db), user=Depends(require_user)):
+    """entry_id = the server id or the app's client_id."""
+    conn.execute("DELETE FROM food_diary_entries WHERE user_id=%s AND (id=%s OR client_id=%s)", (user, entry_id, entry_id))
+
+
 @app.get("/api/diary")
 def get_diary(date: str = Query(..., description="YYYY-MM-DD (UTC)"), conn=Depends(db), user=Depends(require_user)):
     rows = conn.execute(
